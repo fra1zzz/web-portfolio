@@ -156,6 +156,18 @@ name.addEventListener('focus', () => name.select(), { once: true });
 lab.addEventListener('input', render);
 render();
 
+// The full-size export image is only needed near the editor.
+if ('IntersectionObserver' in window) {
+  await new Promise(resolve => {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        observer.disconnect();
+        resolve();
+      }
+    }, { rootMargin: '620px 0px' });
+    observer.observe(lab);
+  });
+}
 sculpture.src = new URL('./chrome.webp', import.meta.url);
 Promise.allSettled([sculpture.decode(), document.fonts.load('800 300px Manrope', 'AaБб')])
   .then(([image]) => {

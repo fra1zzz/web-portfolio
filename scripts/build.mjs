@@ -128,7 +128,7 @@ for (const lang of ['en','ru']) {
       </div>
       <div class="showpiece" data-finish="silver">
         <div class="metal">
-          <img width="1254" height="1254" src="${a}chrome.webp" fetchpriority="high" alt="">
+          <img width="1254" height="1254" src="${a}chrome.webp" srcset="${a}chrome-660.webp 660w, ${a}chrome.webp 1254w" sizes="(max-width: 700px) min(81vw, 360px), min(42vw, 704px)" fetchpriority="high" alt="">
         </div>
         <div class="swatches" role="group" aria-label="${t('Sculpture finish','Материал скульптуры')}">
           ${[['silver',t('Chrome','Хром')],['blue',t('Cobalt','Кобальт')],['rose',t('Rose gold','Розовое золото')]].map(([key,label])=>`<button data-tone="${key}" title="${label}" aria-label="${label}" aria-pressed="${key==='silver'}"></button>`).join('')}
@@ -145,8 +145,8 @@ for (const lang of ['en','ru']) {
       </div>
       <div class="projects">
         ${examples.map(([key,title,enType,ruType,enText,ruText])=>`<article>
-          <a class="project" href="https://fra1zzz.github.io/work/${key}/" target="_blank" rel="noopener" aria-label="${t('Open live demo','Открыть демо')} · ${title}">
-            <div class="preview ${key}"><img width="1386" height="840" src="${a}${key}.webp" loading="lazy" alt="${title} — ${t(enType,ruType)}"></div>
+          <a class="project" href="https://fra1zzz.github.io/work/${key}/" target="_blank" rel="noopener">
+            <div class="preview ${key}"><img width="1386" height="840" src="${a}${key}.webp" srcset="${a}${key}-660.webp 660w, ${a}${key}.webp 1386w" sizes="(max-width: 700px) 76vw, min(38vw, 630px)" loading="lazy" alt=""></div>
             <div class="caption">
               <h3>${title}</h3>
               <span class="type">${t(enType,ruType)}</span>

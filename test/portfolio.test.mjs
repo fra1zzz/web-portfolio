@@ -28,6 +28,11 @@ for (const [lang, file] of [['en','index.html'],['ru','ru/index.html']]) {
     assert.equal(packs.length, 8)
     const pages = packs.flatMap(match => match[1].split(' '))
     assert.equal(new Set(pages).size, 39)
+    for (const [,set] of html.matchAll(/srcset="([^"]+)"/g)) {
+      for (const candidate of set.split(', ')) {
+        assert.ok(existsSync(join(dirname(file), candidate.split(' ')[0])), candidate)
+      }
+    }
     for (const path of [...pages, ...Array.from(html.matchAll(/(?:src|poster)="([^"]+)"/g), m => m[1])]) {
       assert.ok(existsSync(join(dirname(file), path)), path)
     }

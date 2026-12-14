@@ -84,10 +84,7 @@ h3 {font-weight:670;letter-spacing:-.045em;line-height:1.22}
 .project {display:block}
 .preview {border-radius:16px;aspect-ratio:1.55;display:grid;place-items:center;overflow:hidden;padding:7.7%}
 .preview img {width:100%;border-radius:6px;box-shadow:0 18px 34px -9px #0e102443,0 1px 5px #0b0c1617;transition:transform .55s var(--ease)}
-.store {background:#d2d2d1 url(store.webp) center 45%/cover}
-.store,.bistro,.launch {isolation:isolate;position:relative}
-.store::before,.bistro::before,.launch::before {content:"";position:absolute;inset:-12%;z-index:-1;background:inherit;filter:blur(30px)}
-.store::after {content:"";position:absolute;inset:0;background:#e4e6eb47;z-index:-1}
+.store {background:linear-gradient(140deg,#a4a4a6,#dfdfe0 42%,#c9c9cc 66%,#a7a7aa)}
 .dashboard {background:#d5d9fa}
 .bistro {background:radial-gradient(ellipse at 75% 10%,#a85425,#4a271c 85%)}
 .launch {background:linear-gradient(120deg,#d2ff74,#80d4c3 55%,#7587ff)}

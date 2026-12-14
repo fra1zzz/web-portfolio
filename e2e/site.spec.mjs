@@ -57,6 +57,17 @@ test('reader keeps keyboard navigation on the first and last sheet', async ({pag
   await expect(page.locator('#counter')).toHaveText('2 / 2')
 })
 
+test('mobile loads only the light sculpture until the editor is near', async ({page}) => {
+  await page.setViewportSize({width:390,height:844})
+  const chrome = []
+  page.on('request',req=>{ if (req.url().includes('assets/chrome')) chrome.push(req.url().split('/').pop()) })
+  await page.goto('/',{waitUntil:'networkidle'})
+  expect(chrome).toEqual(['chrome-660.webp'])
+  await page.locator('#poster-lab').scrollIntoViewIfNeeded()
+  await expect(page.locator('#poster-lab button')).toBeEnabled()
+  expect(chrome).toContain('chrome.webp')
+})
+
 test('phone menu, locale and horizontal overflow', async ({page}) => {
   await page.emulateMedia({reducedMotion:'reduce'})
   for (const path of ['/', '/ru/']) {
