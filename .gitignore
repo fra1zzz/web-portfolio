@@ -1,0 +1,15 @@
+node_modules/
+.quality/
+test-results/
+playwright-report/
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite
+.data/
+.backups/
+
+docs/
+.playwright-mcp/
+.working/

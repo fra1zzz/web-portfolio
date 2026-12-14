@@ -1,0 +1,193 @@
+#poster-lab {
+  --pl-ink: #141518;
+  --pl-blue: #254fff;
+  --pl-line: #b6bbc3;
+  --pl-ease: cubic-bezier(.23, 1, .32, 1);
+  display: grid;
+  grid-template-columns: 1.06fr 1fr;
+  container-type: inline-size;
+  color: var(--pl-ink);
+  background: #fff;
+  font: 600 .9375rem/1.35 Manrope, sans-serif;
+  letter-spacing: -.02em;
+}
+
+#poster-lab *, #poster-lab *::before { box-sizing: border-box }
+
+#poster-lab .pl-stage {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 580px;
+  padding: 38px clamp(22px, 4vw, 64px);
+  background: #e7e9ee;
+}
+
+#poster-lab canvas {
+  display: block;
+  width: min(100%, 403px);
+  height: auto;
+  aspect-ratio: 4 / 5;
+  box-shadow: 0 16px 27px -11px #1a213f40, 0 2px 6px #10132314;
+}
+
+#poster-lab .pl-editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 23px;
+  justify-self: center;
+  align-self: center;
+  width: min(100% - clamp(56px, 8cqw, 140px), 418px);
+  min-width: 0;
+  padding-block: 36px;
+}
+
+#poster-lab h3 {
+  margin: 0 0 4px;
+  font: 700 clamp(1.65rem, 3.2cqw, 2.45rem)/1.07 Manrope, sans-serif;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+
+#poster-lab fieldset, #poster-lab legend { min-width: 0; margin: 0; padding: 0; border: 0 }
+#poster-lab legend, #poster-lab label[for] { display: block; margin-bottom: 9px }
+#poster-lab svg { width: 21px; height: 21px; flex-shrink: 0 }
+#poster-lab input, #poster-lab button { font: inherit; letter-spacing: inherit; margin: 0 }
+#poster-lab .pl-text { position: relative }
+
+#poster-lab #pl-name {
+  width: 100%;
+  padding: 0 68px 0 15px;
+  height: 51px;
+  background: transparent;
+  color: inherit;
+  border: 1px solid var(--pl-line);
+  border-radius: 6px;
+  font-size: 1.0625rem;
+  caret-color: var(--pl-blue);
+}
+
+#poster-lab #pl-name::placeholder { color: #626771; opacity: 1 }
+#poster-lab #pl-name::selection { color: white; background: var(--pl-blue) }
+#poster-lab .pl-text span {
+  position: absolute;
+  top: 50%;
+  right: 15px;
+  transform: translateY(-50%);
+  font-variant-numeric: tabular-nums;
+  font-size: .8125rem;
+  color: #626771;
+  pointer-events: none;
+}
+
+#poster-lab fieldset label { position: relative; display: grid; place-items: center }
+#poster-lab [type="radio"] {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+#poster-lab .pl-styles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px }
+#poster-lab .pl-styles span {
+  display: flex;
+  width: 100%;
+  min-height: 48px;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--pl-line);
+  border-radius: 6px;
+  transition: background-color 140ms, border-color 140ms, color 140ms, transform 180ms var(--pl-ease);
+}
+
+#poster-lab .pl-styles input:checked + span {
+  background: var(--pl-ink);
+  color: white;
+  border-color: var(--pl-ink);
+}
+
+#poster-lab .pl-colors { display: flex; flex-wrap: wrap; gap: clamp(4px, 1cqw, 14px); margin-left: -3px }
+#poster-lab .pl-colors label { width: 46px; height: 46px }
+#poster-lab .pl-colors span {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px #1113;
+  transition: transform 180ms var(--pl-ease);
+}
+
+#poster-lab .pl-colors input:checked + span { outline: 2px solid currentColor; outline-offset: 3px }
+
+#poster-lab button {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 19px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--pl-blue);
+  color: white;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 160ms, transform 180ms var(--pl-ease);
+}
+
+#poster-lab button span { margin-left: auto; font-size: .8125rem; font-weight: 500; white-space: nowrap }
+#poster-lab button:disabled, #poster-lab input:disabled + span { opacity: .55 }
+#poster-lab button:disabled, #poster-lab input:disabled { cursor: not-allowed }
+#poster-lab [role=status] { font-size: .875rem; margin: 10px 0 0 }
+#poster-lab [role=status]:empty { display: none }
+#poster-lab #pl-name:focus, #poster-lab button:focus-visible, #poster-lab .pl-styles input:focus-visible + span {
+  outline: 2px solid var(--pl-blue);
+  outline-offset: 3px;
+}
+
+#poster-lab .pl-colors input:focus-visible + span { outline-color: var(--pl-blue); outline-style: double; outline-width: 5px }
+
+@media (hover: hover) and (pointer: fine) {
+  #poster-lab .pl-styles input:enabled:hover + span, #poster-lab #pl-name:hover { border-color: var(--pl-ink) }
+  #poster-lab button:enabled:hover { background: #163dd9 }
+  #poster-lab .pl-colors input:hover + span { transform: scale(1.08) }
+}
+
+#poster-lab button:enabled:active, #poster-lab input:enabled:active + span { transform: scale(.97) }
+
+@container (max-width: 795px) {
+  #poster-lab .pl-stage { min-height: 520px; padding-inline: 24px }
+  #poster-lab .pl-editor { width: calc(100% - 48px); padding-block: 25px; gap: 20px }
+  #poster-lab button { padding-inline: 15px }
+}
+
+@container (max-width: 698px) {
+  #poster-lab .pl-stage, #poster-lab .pl-editor { grid-column: 1 / -1 }
+  #poster-lab .pl-stage { min-height: 0; padding: 20px }
+  #poster-lab canvas { width: min(100%, clamp(180px, 30svh, 340px)) }
+  #poster-lab .pl-editor { width: min(100% - 40px, 460px); padding-block: 24px; gap: 17px }
+  #poster-lab h3 { font-size: clamp(1.5rem, 6cqw, 1.85rem); margin: 0 }
+  #poster-lab legend, #poster-lab label[for] { margin-bottom: 6px }
+}
+
+@container (max-width: 365px) {
+  #poster-lab .pl-editor { width: calc(100% - 28px) }
+  #poster-lab .pl-styles span { flex-direction: column; font-size: .875rem; gap: 3px; padding: 8px 0 }
+  #poster-lab .pl-styles { gap: 5px }
+  #poster-lab button { padding-inline: 12px; gap: 7px; font-size: .9375rem }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #poster-lab button, #poster-lab fieldset span { transition: none; transform: none !important }
+}
+
+@media (forced-colors: active) {
+  #poster-lab .pl-colors span { forced-color-adjust: none }
+  #poster-lab .pl-styles input:checked + span { border: 3px solid Highlight }
+  #poster-lab button { border: 1px solid ButtonText }
+}

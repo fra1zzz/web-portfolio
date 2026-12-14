@@ -1,0 +1,19 @@
+{
+  "name": "fra1z-web-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node server.mjs",
+    "test": "node --test test/",
+    "e2e": "playwright test",
+    "check:fast": "node ../.tools/qa/check.mjs fast",
+    "check:full": "node ../.tools/qa/check.mjs full"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}

@@ -1,0 +1,40 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync, existsSync} from 'node:fs'
+import {createHash} from 'node:crypto'
+import {join, dirname} from 'node:path'
+
+for (const [lang, file] of [['en','index.html'],['ru','ru/index.html']]) {
+  test(lang + ' — accessible work, archive and contact links', () => {
+    const html = readFileSync(file, 'utf8')
+    assert.ok(html.includes('<html lang="' + lang + '"'))
+    assert.equal(html.match(/<h1[ >]/g)?.length, 1)
+    const root = 'https://fra1zzz.github.io/web-portfolio/'
+    const canonical = root + (lang === 'ru' ? 'ru/' : '')
+    assert.ok(html.includes('rel="canonical" href="' + canonical + '"'))
+    const card = html.match(/property="og:image" content="([^"]+)"/)?.[1]
+    assert.equal(card, root + 'assets/share' + (lang === 'ru' ? '-ru' : '') + '.jpg')
+    assert.ok(existsSync(card.slice(root.length)))
+    for (const id of ['work','services','archive','lab','contact']) {
+      assert.ok(html.includes('id="' + id + '"'))
+    }
+    for (const demo of ['store','dashboard','bistro','launch']) {
+      assert.ok(html.includes('href="https://fra1zzz.github.io/work/' + demo + '/"'))
+    }
+    assert.match(html, /mailto:iifraiziid@gmail\.com/)
+    assert.match(html, /https:\/\/t\.me\/fra1zw/)
+    assert.doesNotMatch(html, /chai[hxk]|chaikh|чайхон|<iframe|<form\b|src="https?:/i)
+    const packs = [...html.matchAll(/data-pages="([^"]+)"/g)]
+    assert.equal(packs.length, 8)
+    const pages = packs.flatMap(match => match[1].split(' '))
+    assert.equal(new Set(pages).size, 39)
+    for (const path of [...pages, ...Array.from(html.matchAll(/(?:src|poster)="([^"]+)"/g), m => m[1])]) {
+      assert.ok(existsSync(join(dirname(file), path)), path)
+    }
+    assert.ok(html.includes('assets/video/studio.mp4'))
+  })
+}
+test('original Fashion is art video', () => {
+  assert.equal(createHash('sha256').update(readFileSync('assets/video/studio.mp4')).digest('hex'),
+    '36e1546cab6a1dfdca690253de0fb97d32499558610feca3bf25dd8b3683eea8')
+})

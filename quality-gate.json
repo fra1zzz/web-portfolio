@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "fast": { "secrets": true, "commands": ["npm test --silent"] },
+  "full": {
+    "commands": ["npm test --silent", "npx playwright test"],
+    "semgrep": true,
+    "gitleaks": true,
+    "npm_audit": true,
+    "lighthouse": {
+      "start": "node server.mjs",
+      "env": { "PORT": "8297" },
+      "url": "http://127.0.0.1:8297/",
+      "thresholds": { "performance": 0.9, "accessibility": 0.95, "best-practices": 0.9, "seo": 0.9 }
+    }
+  }
+}
