@@ -4,64 +4,12 @@ const $ = selector => document.querySelector(selector);
 const ru = new URLSearchParams(location.search).get('lang') === 'ru';
 const t = (en, russian) => ru ? russian : en;
 const locale = t('en-GB', 'ru-RU');
-const captions = [
-  [
-    t('Stay among', 'Дом среди'), t('the pines.', 'сосен.'),
-    t('A private lakeside cabin for up to four guests.', 'Своя терраса у воды и место для четырёх гостей.'),
-    'Дом среди сосен на берегу озера в сумерках'
-  ],
-  [
-    t('Wake by', 'Утро у'), t('the lake.', 'озера.'),
-    t('Watch the mist lift over Ladoga without leaving your bed.', 'Смотрите, как над Ладогой тает туман, прямо из постели.'),
-    'Спальня с панорамным окном и видом на воду'
-  ],
-  [
-    t('An hour', 'Вечер в'), t('of stillness.', 'тишине.'),
-    t('Book the wood-fired sauna and take in the sunset from the warmth.', 'Добавьте к поездке баню на дровах и смотрите на закат из парной.'),
-    'Дровяная баня на берегу озера'
-  ]
-];
-
-const gallery = [...document.querySelectorAll('.panorama img')];
-let index = 0;
-function showImage(step) {
-  index = (index + step + gallery.length) % gallery.length;
-  gallery.forEach((image, i) => {
-    image.classList.toggle('current', i === index);
-    image.setAttribute('aria-hidden', String(i !== index));
-    if (ru) image.alt = captions[i][3];
-  });
-  const [first, second, description] = captions[index];
-  $('.story h1').innerHTML = first + '<br><em>' + second + '</em>';
-  $('.story p').textContent = description;
-  $('#current').textContent = '0' + (index + 1);
-  $('.progress').style.setProperty('--offset', (index * 100) + '%');
-  if (step) {
-    $('.story').classList.remove('change');
-    requestAnimationFrame(() => $('.story').classList.add('change'));
-  }
-}
-$('#prev').onclick = () => showImage(-1);
-$('#next').onclick = () => showImage(1);
-let swipe;
-$('main').addEventListener('touchstart', event => {
-  swipe = event.touches.length === 1 && !event.target.closest('button,a') ? event.touches[0] : null;
-}, { passive: true });
-$('main').addEventListener('touchend', event => {
-  if (!swipe) return;
-  const dx = event.changedTouches[0].clientX - swipe.clientX;
-  const dy = event.changedTouches[0].clientY - swipe.clientY;
-  if (Math.abs(dx) > Math.max(50, Math.abs(dy) * 2)) showImage(dx < 0 ? 1 : -1);
-  swipe = null;
-}, { passive: true });
-
 const dates = {
   arrival: t('Check-in', 'Заезд'),
   departure: t('Check-out', 'Выезд')
 };
 const guestsLabel = t('Guests', 'Гости');
 const planLabel = t('Plan your stay', 'Рассчитать цену');
-const viewLabel = t('View stay', 'Моя поездка');
 const cabin = t('Lakeside cabin', 'Дом у озера');
 const breakfast = t('Breakfast basket', 'Корзина с завтраком');
 const sauna = t('Private sauna', 'Баня на дровах');
@@ -114,40 +62,7 @@ function storePreview() {
   }
 }
 let saved = loadPreview();
-let offer = saved || initial();
-let draft;
-function updateMain() {
-  $('#arrival .value').textContent = label(offer.arrival);
-  $('#departure .value').textContent = label(offer.departure);
-  $('#guests .value').textContent = guestCount(offer.guests);
-  $('#stay span').textContent = saved ? viewLabel : planLabel;
-}
-if (ru) {
-  document.documentElement.lang = 'ru';
-  document.title = 'SOVA — Дом на берегу Ладоги в Карелии';
-  $('#back').href = '../../ru/#work';
-  $('#back span').textContent = 'Портфолио';
-  $('#guide span').textContent = 'О доме';
-  Object.assign($('#language'), { href: './', hreflang: 'en', lang: 'en', textContent: 'EN' });
-  $('#language').setAttribute('aria-label', 'In English');
-  $('.location span').textContent = 'Ладога, Карелия';
-  $('#prev').setAttribute('aria-label', 'Предыдущее фото');
-  $('#next').setAttribute('aria-label', 'Следующее фото');
-  $('.booking').setAttribute('aria-label', 'Планирование поездки');
-  $('#arrival small').textContent = dates.arrival;
-  $('#departure small').textContent = dates.departure;
-  $('#guests small').textContent = guestsLabel;
-  $('#close').setAttribute('aria-label', 'Закрыть');
-}
-showImage(0);
-updateMain();
-
 const dialog = $('dialog');
-document.addEventListener('keydown', event => {
-  if (dialog.open || event.altKey || event.ctrlKey || event.metaKey) return;
-  if (event.key === 'ArrowLeft') showImage(-1);
-  if (event.key === 'ArrowRight') showImage(1);
-});
 const body = $('.body');
 const actions = $('.actions');
 const icon = (id, css = '') => '<svg aria-hidden="true" class="' + css + '"><use href="#' + id + '"/></svg>';
@@ -169,24 +84,100 @@ $('#close').onclick = () => dialog.close();
 dialog.onclick = event => {
   if (event.target === dialog && event.clientX < dialog.getBoundingClientRect().left) dialog.close();
 };
-function guide() {
-  panel(t('Stay guide', 'О доме'), `
-    <img src="sleep.webp" alt="${gallery[1].alt}">
-    <h3>${cabin}</h3>
-    <p>${t('Your own stretch of shore on Lake Ladoga. The 48 m² cabin sleeps up to four with a king bed and a fold-out sofa. Coffee, linens and firewood are included.', 'У вас будет свой берег на Ладоге. В доме площадью 48 м² есть двуспальная кровать и раскладной диван. Кофе, постельное бельё и дрова включены в стоимость.')}</p>
-    <div class="guide-info">
-      ${row(dates.arrival, '15:00')}
-      ${row(dates.departure, '12:00')}
-      ${row(t('Night for 1–2 guests', 'Ночь для 1–2 гостей'), money(price.stay))}
-      ${row(t('Extra guest per night', 'Гость сверх двух за ночь'), money(price.guest))}
-    </div>
-    <h3>${t('By the water', 'У воды')}</h3>
-    <img src="sauna.webp" alt="${gallery[2].alt}">
-    <p>${t('A short path leads down to the wood-fired sauna. Add a private two-hour session or a daily breakfast basket when you plan your stay.', 'К бане на дровах ведёт короткая тропинка вдоль воды. При планировании поездки можно добавить два часа в парной и завтрак в корзине каждое утро.')}</p>
-  `, primary(saved ? viewLabel : planLabel));
-  $('#primary').onclick = openStay;
+
+const params = new URLSearchParams(location.search);
+const href = (path, lang = ru) => {
+  const [file, query] = path.split('?');
+  const args = new URLSearchParams(query);
+  if (lang) args.set('lang', 'ru');
+  else args.delete('lang');
+  return file + (args.size ? '?' + args : '');
+};
+const main = $('main');
+const page = main.id.split('-')[0];
+const lang = $('#language');
+const localeLink = () => lang.href = href(location.pathname + location.search, !ru);
+localeLink();
+if (ru) {
+  document.documentElement.lang = 'ru';
+  document.querySelectorAll('[data-ru]').forEach(item => item.innerHTML = item.dataset.ru);
+  $('#back').href = '../../ru/#work';
+  $('#close').setAttribute('aria-label','Закрыть');
+  Object.assign(lang, { textContent:'EN', lang:'en', hreflang:'en' });
 }
-$('#guide').onclick = guide;
+document.querySelectorAll('[data-page]').forEach(link => {
+  link.href = href(link.getAttribute('href'));
+  if (link.pathname === location.pathname) link.setAttribute('aria-current','page');
+});
+
+function gallerySetup() {
+  const descriptions = [
+    t('The cabin at dusk','Дом в сумерках'),
+    t('Bedroom facing the lake','Спальня с видом на озеро'),
+    t('Private sauna','Баня на дровах')
+  ];
+  const gallery = [...document.querySelectorAll('.panorama img')];
+  let index = 0;
+  function showImage(step) {
+    index = (index + step + gallery.length) % gallery.length;
+    gallery.forEach((image, i) => {
+      image.classList.toggle('current', i === index);
+      image.setAttribute('aria-hidden', String(i !== index));
+      image.alt = descriptions[i];
+    });
+    $('.photos span').textContent = descriptions[index] + '   ' + (index + 1) + ' / 3';
+  }
+  showImage(0);
+  $('#prev').setAttribute('aria-label', t('Previous photo','Предыдущее фото'));
+  $('#next').setAttribute('aria-label', t('Next photo','Следующее фото'));
+  $('#prev').onclick = () => showImage(-1);
+  $('#next').onclick = () => showImage(1);
+  let swipe;
+  $('.panorama').addEventListener('touchstart', event => {
+    swipe = event.touches.length === 1 && !event.target.closest('button,a') ? event.touches[0] : null;
+  }, { passive: true });
+  $('.panorama').addEventListener('touchend', event => {
+    if (!swipe) return;
+    const dx = event.changedTouches[0].clientX - swipe.clientX;
+    const dy = event.changedTouches[0].clientY - swipe.clientY;
+    if (Math.abs(dx) > Math.max(50, Math.abs(dy) * 2)) showImage(dx < 0 ? 1 : -1);
+    swipe = null;
+  }, { passive: true });
+  document.addEventListener('keydown', event => {
+    if (dialog.open || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key === 'ArrowLeft') showImage(-1);
+    if (event.key === 'ArrowRight') showImage(1);
+  });
+}
+
+let draft = { ...(saved || initial()) };
+const picked = params.get('plan')?.split(',').map(Number);
+if (picked?.length === 5 && picked.every(Number.isSafeInteger)) {
+  const [arrival, departure, guests, food, steam] = picked;
+  if (arrival >= today && departure <= last && departure > arrival &&
+      departure - arrival <= maxNights && guests >= 1 && guests <= 4) {
+    draft = {arrival, departure, guests, breakfast: food === 1, sauna: steam === 1};
+  }
+}
+const extra = params.get('extra');
+if (extra === 'sauna' || extra === 'breakfast') draft[extra] = true;
+
+function updatePlan() {
+  const plan = [draft.arrival, draft.departure, draft.guests, +draft.breakfast, +draft.sauna].join(',');
+  const target = href('stay.html?plan=' + plan);
+  if (page === 'index') {
+    $('#arrival .value').textContent = label(draft.arrival);
+    $('#departure .value').textContent = label(draft.departure);
+    $('#guests .value').textContent = guestCount(draft.guests);
+    $('#stay span').textContent = saved ? t('Edit stay','Изменить') : planLabel;
+    $('#stay').href = target;
+    $('.book').href = target;
+    lang.href = href('./?plan=' + plan, !ru);
+  } else {
+    lang.href = href(target, !ru);
+    breakdown(draft);
+  }
+}
 
 function dateField(name, value, active, readOnly = false) {
   const title = '<small>' + dates[name] + '</small>';
@@ -200,22 +191,17 @@ function dateFields(stay, active, readOnly = false) {
     ${icon('arrow')}${dateField('departure', stay.departure, active, readOnly)}</div>`;
 }
 
-function calendar(mode, fromEditor) {
+function calendar(mode) {
   const stay = { ...draft };
   let month = startOfMonth(stay[mode]);
   const weekdays = ru ? ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'] : ['Mo','Tu','We','Th','Fr','Sa','Su'];
-  panel(t('Choose dates', 'Даты поездки'), '', primary(t('Apply dates', 'Применить')) +
-    (fromEditor ? secondary(t('Back without changes', 'Назад без изменений')) : ''));
+  panel(t('Choose dates','Даты поездки'), '', primary(t('Apply dates','Применить')));
   $('#primary').onclick = () => {
-    draft = stay;
-    if (fromEditor || saved) editor();
-    else {
-      offer = draft;
-      updateMain();
-      dialog.close();
-    }
+    Object.assign(draft, stay);
+    dialog.close();
+    if ($('#calendar-entry')) renderDates();
+    updatePlan();
   };
-  if (fromEditor) $('#secondary').onclick = () => editor();
   function draw(focus) {
     const next = startOfMonth(month, 1);
     const out = mode === 'departure';
@@ -285,87 +271,133 @@ function breakdown(s) {
   $('.breakdown').innerHTML = items.map(([name, value]) => row(name, money(value))).join('');
   $('.total').innerHTML = `<span>${t('Total', 'Итого')} · ${nights(count)}</span><strong id="price">${money(sum)}</strong>`;
 }
-function editor(guestFocus = false) {
+
+function renderDates() {
+  $('#calendar-entry').innerHTML = dateFields(draft);
+  $('#pick-arrival').onclick = () => calendar('arrival');
+  $('#pick-departure').onclick = () => calendar('departure');
+}
+const guestControls = `
+  <div class="guest-select">
+    <div><strong>${guestsLabel}</strong><small>${t('Up to 4, two included', 'До 4, двое включены в цену')}</small></div>
+    <div class="count">
+      ${round('less', t('Remove guest','Убрать гостя'), icon('minus'))}
+      <output></output>
+      ${round('more', t('Add guest','Добавить гостя'), icon('plus'))}
+    </div>
+  </div>
+  <p class="note">${t('Each additional guest per night', 'За каждого гостя сверх двух за ночь')} +${money(price.guest)}</p>`;
+function guests(state, update) {
+  function draw() {
+    $('.count output').textContent = state.guests;
+    $('#less').disabled = state.guests === 1;
+    $('#more').disabled = state.guests === 4;
+    update();
+  }
+  $('#less').onclick = () => { state.guests--; draw(); };
+  $('#more').onclick = () => { state.guests++; draw(); };
+  draw();
+}
+
+function home() {
+  gallerySetup();
+  $('.booking').setAttribute('aria-label', planLabel);
+  $('#arrival small').textContent = dates.arrival;
+  $('#departure small').textContent = dates.departure;
+  $('#guests small').textContent = guestsLabel;
+  $('#arrival').onclick = () => calendar('arrival');
+  $('#departure').onclick = () => calendar('departure');
+  $('#guests').onclick = () => {
+    panel(guestsLabel, guestControls, primary(t('Apply', 'Применить')));
+    const state = {guests:draft.guests};
+    guests(state, () => {});
+    $('#primary').onclick = () => {
+      draft.guests = state.guests;
+      updatePlan();
+      dialog.close();
+    };
+  };
+  updatePlan();
+}
+
+const summary = `<aside><img src="cabin.webp" alt=""><h2>${cabin}</h2><div class="breakdown"></div>${total}</aside>`;
+const actionLink = (path, name, css = 'primary') =>
+  `<a href="${href(path)}" class="${css}">${name}${css === 'primary' ? icon('arrow') : ''}</a>`;
+
+function editor() {
   const option = (name, title, caption) =>
     `<label class="option"><input type="checkbox" name="${name}" ${draft[name] ? 'checked' : ''}>
        <span>${title}<small>${caption}</small></span></label>`;
-  panel(saved ? t('Edit stay','Изменить поездку') : t('Your stay','Ваша поездка'), `
-    ${dateFields(draft)}
-    <div class="guest-select">
-      <div><strong>${guestsLabel}</strong><small>${t('Up to 4, two included', 'До 4, двое включены в цену')}</small></div>
-      <div class="count">
-        ${round('less', t('Remove guest','Убрать гостя'), icon('minus'))}
-        <output></output>
-        ${round('more', t('Add guest','Добавить гостя'), icon('plus'))}
-      </div>
-    </div>
-    <p class="note">${t('Each additional guest per night', 'За каждого гостя сверх двух за ночь')} +${money(price.guest)}</p>
-    <h3>${t('Extras','Дополнительно')}</h3>
+  main.innerHTML = `<div><h1>${saved ? t('Edit stay','Изменить поездку') : t('Plan your stay','Ваша поездка')}</h1>
+    <div id="calendar-entry"></div>${guestControls}
+    <h2>${t('Extras','Дополнительно')}</h2>
     ${option('breakfast', breakfast, money(price.breakfast) + t(' per guest, each morning', ' за гостя каждое утро'))}
     ${option('sauna', sauna, money(price.sauna) + t(' for one 2-hour session', ' за один сеанс на 2 часа'))}
-    <div class="breakdown"></div>
-  `, total + primary(saved ? t('Save changes','Сохранить изменения') : t('Save preview','Сохранить план')) +
-    `<p class="note">${t('Preview only. No booking or payment.', 'Пример поездки без бронирования и оплаты.')}</p>`);
-  function recalculate() {
-    $('.count output').textContent = draft.guests;
-    $('#less').disabled = draft.guests === 1;
-    $('#more').disabled = draft.guests === 4;
-    breakdown(draft);
+    </div>${summary}`;
+  $('aside').insertAdjacentHTML('beforeend', `
+    <button id="save" class="primary">${saved ? t('Save changes','Сохранить изменения') : t('Save preview','Сохранить план')}${icon('arrow')}</button>
+    <p class="note">${t('Preview only. No booking or payment.', 'Пример поездки без бронирования и оплаты.')}</p>
+    ${saved ? actionLink('trip.html',t('Discard changes','Вернуться без изменений'),'text-button') : ''}`);
+  renderDates();
+  guests(draft, updatePlan);
+  for (const input of main.querySelectorAll('input')) {
+    input.onchange = () => { draft[input.name] = input.checked; updatePlan(); };
   }
-  recalculate();
-  $('#pick-arrival').onclick = () => calendar('arrival', true);
-  $('#pick-departure').onclick = () => calendar('departure', true);
-  $('#less').onclick = () => { draft.guests--; recalculate(); };
-  $('#more').onclick = () => { draft.guests++; recalculate(); };
-  if (guestFocus) (draft.guests < 4 ? $('#more') : $('#less')).focus();
-  for (const input of dialog.querySelectorAll('input')) {
-    input.onchange = () => { draft[input.name] = input.checked; recalculate(); };
-  }
-  $('#primary').onclick = () => {
-    saved = offer = { ...draft };
+  $('#save').onclick = () => {
+    saved = {...draft};
     storePreview();
-    updateMain();
-    receipt();
+    if (canPersist) location.assign(href('trip.html'));
+    else receipt();
   };
 }
 
 function receipt() {
+  if (!saved) {
+    main.innerHTML = `<div><h1>${t('No stay planned','Поездок пока нет')}</h1>
+      <p>${t('Choose dates and save a preview to manage your stay here in this tab.', 'Выберите даты и сохраните план поездки. Он останется в этой вкладке.')}</p>
+      ${actionLink('stay.html',planLabel)}</div><img src="sleep.webp" alt="">`;
+    return;
+  }
   const storage = canPersist
     ? t('Saved in this tab.', 'Сохранено в этой вкладке.')
     : t('Storage is unavailable. This preview will reset on reload.', 'Хранилище недоступно. После перезагрузки пример сбросится.');
-  panel(t('Stay preview','План поездки'), `
-    <p class="notice">${storage} ${t('No reservation or payment has been made.', 'Бронирование и оплата не проводились.')}</p>
-    <img class="receipt-photo" src="cabin.webp" alt="${gallery[0].alt}">
-    <h3>${cabin}</h3>
+  main.innerHTML = `<div><h1>${t('My stay','Моя поездка')}</h1>
     ${dateFields(saved, null, true)}
     ${row(guestCount(saved.guests), '15:00 – 12:00')}
-    <div class="breakdown"></div>
-  `, total + primary(t('Edit stay','Изменить поездку')) + secondary(t('Cancel stay','Отменить поездку')));
+    <p class="notice">${storage} ${t('No reservation or payment has been made.', 'Бронирование и оплата не проводились.')}</p>
+    </div>${summary}`;
+  $('aside').insertAdjacentHTML('beforeend', `
+    ${canPersist ? actionLink('stay.html',t('Edit stay','Изменить поездку')) : '<button id="edit" class="primary">'+t('Edit stay','Изменить поездку')+'</button>'}
+    <button id="cancel" class="text-button">${t('Cancel stay','Отменить поездку')}</button>`);
+  if (!canPersist) $('#edit').onclick = editor;
   breakdown(saved);
-  $('#primary').onclick = () => { draft = { ...saved }; editor(); };
-  $('#secondary').onclick = () => {
+  $('#cancel').onclick = () => {
     panel(t('Cancel stay?', 'Отменить поездку?'), `
-      <img src="cabin.webp" alt="${gallery[0].alt}">
       ${dateFields(saved, null, true)}
       <p>${t('This will remove your saved preview from this tab.', 'Сохранённый пример поездки исчезнет из этой вкладки.')}</p>
     `, primary(t('Confirm cancellation','Подтвердить отмену')) + secondary(t('Keep stay','Оставить поездку')));
-    $('#secondary').onclick = receipt;
+    $('#secondary').onclick = () => dialog.close();
     $('#primary').onclick = () => {
+      const previous = saved;
+      const persisted = canPersist;
       saved = null;
       storePreview();
-      offer = initial();
-      updateMain();
+      if (persisted && !canPersist) {
+        saved = previous;
+        body.textContent = t('Unable to remove the saved stay. Try again.', 'Не удалось удалить поездку. Попробуйте ещё раз.');
+        return;
+      }
       dialog.close();
-      $('#notice').textContent = t('Stay cancelled','Поездка отменена');
+      draft = initial();
+      localeLink();
+      receipt();
     };
   };
 }
-function openStay() {
-  if (saved) return receipt();
-  draft = { ...offer };
-  editor();
-}
-$('#stay').onclick = openStay;
-$('#arrival').onclick = () => { draft = { ...offer }; calendar('arrival', false); };
-$('#departure').onclick = () => { draft = { ...offer }; calendar('departure', false); };
-$('#guests').onclick = () => { draft = { ...offer }; editor(true); };
+
+if (page === 'index') home();
+if (page === 'stay') editor();
+if (page === 'trip') receipt();
+window.addEventListener('pageshow', event => {
+  if (event.persisted) location.reload();
+});

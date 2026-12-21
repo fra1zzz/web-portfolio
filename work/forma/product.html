@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#f3f3f0">
+  <title>FORMA F–01 · Build your set</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="shop.css">
+  <script src="shop.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./">
+      <svg width="35" height="28" viewBox="0 0 35 28" aria-hidden="true">
+        <path d="M0 0H35L31 7H0ZM0 10H26L22 17H0ZM0 20H17L13 27H0Z" fill="currentColor"/>
+      </svg>FORMA
+    </a>
+    <nav>
+      <a href="./#finishes" data-ru="Коллекция">Collection</a>
+      <a href="product.html" data-ru="Собрать F–01">Build F–01</a>
+    </nav>
+    <div class="links">
+      <a id="back" href="../../#work">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+        <span data-ru="Портфолио">Portfolio</span>
+      </a>
+      <a id="language" href="?lang=ru" data-ru="EN">RU</a>
+      <a id="bag" href="bag.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 7.5h14.8l1.2 14H3.4l1.2-14ZM8.5 9V6a3.5 3.5 0 0 1 7 0v3"/></svg>
+        <span data-ru="Корзина">Bag</span>
+        <span id="count">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="builder">
+    <section class="stage" aria-labelledby="finish">
+      <button id="zoom" aria-label="View larger" data-aria-ru="Увеличить фото">
+        <img id="product" src="silver.webp" width="1254" height="1254" fetchpriority="high" alt="FORMA F–01, Silver">
+        <span class="expand">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+        </span>
+      </button>
+      <div id="details">
+        <button data-detail="1" aria-label="Volume dial" data-aria-ru="Регулятор громкости"></button>
+        <button data-detail="2" aria-label="Ear cushion" data-aria-ru="Амбушюра"></button>
+        <button data-detail="3" aria-label="Headband" data-aria-ru="Оголовье"></button>
+      </div>
+    </section>
+
+    <button id="stereo" aria-pressed="false">
+      <span class="play">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="start" d="M8 5 19 12 8 19Z"/>
+          <path class="stop" d="M6 6h12v12H6z"/>
+        </svg>
+      </span>
+      <span class="track">
+        <span id="testLabel" data-ru="Стереотест">Stereo test</span>
+        <span id="clock">0:12</span>
+        <svg id="wave" viewBox="0 0 208 32" aria-hidden="true"></svg>
+      </span>
+    </button>
+    <div class="config">
+      <h1>F–01</h1>
+      <p class="category" data-ru="Беспроводные наушники">Wireless over-ear headphones</p>
+      <p class="desc" data-ru="Активное шумоподавление и до 48 часов музыки на одном заряде.">Active noise cancellation and up to 48 hours of listening on a single charge.</p>
+    <fieldset class="finish">
+      <legend><span data-ru="Отделка">Finish</span><span id="finish" aria-live="polite">Silver</span></legend>
+      <div class="swatches">
+        <input type="radio" name="finish" aria-label="Silver" data-aria-ru="Серебро" value="silver" checked>
+        <input type="radio" name="finish" aria-label="Graphite" data-aria-ru="Графит" value="graphite">
+        <input type="radio" name="finish" aria-label="Sand" data-aria-ru="Песок" value="sand">
+      </div>
+    </fieldset>
+
+    <div class="extras">
+      <label>
+        <input type="checkbox" value="case">
+        <svg viewBox="0 0 58 58" aria-hidden="true">
+          <path d="M9 29C9 15 16 7 27 7h3c13 0 21 9 21 23v6c0 11-7 15-15 15H20C11 51 7 44 8 35z"/>
+          <path d="M21 8C36 5 44 17 44 30v5c0 10-5 16-14 16M38 10C48 17 48 27 48 34S46 46 41 50"/>
+          <path d="M42 43l-4 7m-17-20h9m-9 3h6"/>
+        </svg>
+        <span><span data-ru="Дорожный футляр">Travel case</span><small>+$49</small></span>
+      </label>
+      <label>
+        <input type="checkbox" value="pads">
+        <svg viewBox="0 0 58 58" aria-hidden="true">
+          <path d="M26 12C14 3 2 15 2 29s10 25 23 19M25 14C14 11 8 20 8 30c0 8 4 14 10 16M21 21c-6 2-8 15-2 17"/>
+          <ellipse cx="36" cy="30" rx="16.5" ry="20.5"/>
+          <ellipse cx="40" cy="30" rx="13" ry="20"/>
+          <ellipse cx="41" cy="30" rx="6.5" ry="11.5"/>
+        </svg>
+        <span><span data-ru="Запасные амбушюры">Ear cushions</span><small>+$35</small></span>
+      </label>
+    </div>
+    <div class="purchase">
+      <output aria-live="polite"><small data-ru="Итого">Total</small><span id="total">$349</span></output>
+      <button class="primary" id="add">
+        <span data-ru="В корзину">Add to bag</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg>
+      </button>
+    </div>
+      <div class="infoLinks">
+      <button id="specs" data-ru="Характеристики">Specifications</button>
+      <button id="included" data-ru="Комплектация">In the box</button>
+      </div>
+      <p id="notice" role="alert"></p>
+    </div>
+  </main>
+  <dialog aria-labelledby="panelTitle">
+    <div class="panel">
+      <div class="panelHead">
+        <h2 tabindex="-1" id="panelTitle"></h2>
+        <button id="close" aria-label="Close" data-aria-ru="Закрыть" autofocus>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg>
+        </button>
+      </div>
+      <div id="content"></div>
+      <div id="actions"></div>
+    </div>
+  </dialog>
+  <footer>
+    <a class="brand" href="./">FORMA</a>
+    <a href="./#finishes" data-ru="Коллекция">Collection</a>
+    <a href="product.html" data-ru="Собрать F–01">Build F–01</a>
+  </footer>
+</body>
+</html>

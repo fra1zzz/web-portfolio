@@ -1,0 +1,8 @@
+main{display:block;padding:5vw 0}
+h2{font-size:clamp(34px,6vw,104px);letter-spacing:-.07em;line-height:1.04}
+main p{font-size:clamp(15px,1.3vw,21px);margin:18px 0 42px}
+#presets{display:grid;grid-template-columns:repeat(3,1fr);gap:38px 1.6vw}
+#presets img{width:100%;display:block;border-radius:12px;margin-bottom:12px}
+#presets a{font-size:21px;letter-spacing:-.04em}
+@media(max-width:900px){#presets{grid-template-columns:repeat(2,1fr);gap:24px 12px}}
+@media(max-width:550px){#presets{grid-template-columns:1fr}}

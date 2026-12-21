@@ -4,6 +4,16 @@ const pick = (en, ruText) => ru ? ruText : en
 
 export const copy = {
   heading: pick('Studio board', 'Задачи студии'),
+  tasks: pick('Tasks', 'Задачи'),
+  projects: pick('Projects', 'Проекты'),
+  people: pick('Team', 'Команда'),
+  workload: pick('Open tasks by assignee', 'Открытые задачи по исполнителям'),
+  total: pick('Total tasks', 'Всего задач'),
+  calendar: pick('Calendar', 'Календарь'),
+  next: pick('Next month', 'Следующий месяц'),
+  prev: pick('Previous month', 'Предыдущий месяц'),
+  free: pick('No tasks due', 'Задач со сроком на этот день нет'),
+  open: pick('View on board', 'Открыть на доске'),
   back: pick('Portfolio', 'Портфолио'),
   local: pick('Saved on this device', 'Сохранено на устройстве'),
   reset: pick('Reset board', 'Сбросить доску'),

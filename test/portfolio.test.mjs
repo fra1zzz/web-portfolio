@@ -46,3 +46,17 @@ test('original Fashion is art video', () => {
   assert.equal(createHash('sha256').update(readFileSync('assets/video/studio.mp4')).digest('hex'),
     '36e1546cab6a1dfdca690253de0fb97d32499558610feca3bf25dd8b3683eea8')
 })
+test('sitemap lists both locales for each case and brief with valid local assets',()=>{
+  const domain='https://fra1zzz.github.io/web-portfolio/'
+  const sitemap=readFileSync('sitemap.xml','utf8')
+  for(const path of ['','ru/'])for(const id of ['sova','forma','tempo','prism','brief']){
+    const file=path+id+'.html'
+    const html=readFileSync(file,'utf8')
+    assert.ok(sitemap.includes('<loc>'+domain+file+'</loc>'))
+    assert.ok(html.includes('rel="canonical" href="'+domain+file+'"'))
+    assert.ok(html.includes('hreflang="ru" href="'+domain+'ru/'+id+'.html"'))
+    for(const [,asset] of html.matchAll(/(?:src|href)="([^":#?]+)(?:[?#][^"]*)?"/g)){
+      assert.ok(existsSync(join(dirname(file),asset)),file+' links to missing '+asset)
+    }
+  }
+})

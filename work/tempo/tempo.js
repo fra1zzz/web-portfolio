@@ -1,3 +1,4 @@
+import './shell.js'
 import {
   copy, day, examples, lang, members, priorities, projects, ru, stages, taskNotes, taskTitle, validTask,
 } from './content.js'
@@ -5,6 +6,30 @@ import { icon } from './icons.js'
 
 const byId = id => document.getElementById(id)
 const board = byId('board')
+const section = document.body.dataset.section
+const parameters = new URLSearchParams(location.search)
+let selectedDate = day()
+const localLink = (path, key, value) => {
+  const params = new URLSearchParams()
+  if (ru) params.set('lang', 'ru')
+  if (key) params.set(key, value)
+  return path + (params.size ? '?' + params : '')
+}
+for (const link of document.querySelectorAll('nav a')) {
+  link.href = localLink(link.getAttribute('href'))
+  if (link.dataset.page === section) link.setAttribute('aria-current', 'page')
+}
+for (const [id, label] of Object.entries(projects)) {
+  const shortcut = node('a', 'shortcut', label)
+  shortcut.href = localLink('./', 'project', id)
+  shortcut.prepend(node('span', 'swatch ' + id))
+  shortcut.append(node('span', 'amount'))
+  shortcut.dataset.shortcut = id
+  byId('shortcuts').append(shortcut)
+}
+if (!board) document.querySelector('.views').remove()
+document.querySelector('h1').textContent = { board: copy.heading, projects: copy.projects, calendar: copy.calendar, team: copy.people }[section]
+byId('dateline').textContent = new Date().toLocaleDateString(lang, { weekday: 'long', month: 'long', day: 'numeric' })
 const editor = byId('editor')
 const form = byId('task-form')
 const confirmation = byId('confirm')
@@ -17,11 +42,11 @@ const dateFormat = new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'short
 const longDateFormat = new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'short', year: 'numeric' })
 
 document.documentElement.lang = lang
-document.title = copy.heading + ' · Tempo'
+document.title = document.querySelector('h1').textContent + ' · Tempo'
 query.placeholder = copy.search
 if (ru) {
   byId('back').href = '../../ru/#work'
-  byId('language').href = './'
+  byId('language').href = location.pathname
   byId('language').hreflang = 'en'
   byId('language').textContent = 'EN'
 }
@@ -36,6 +61,10 @@ for (const [field, entries] of Object.entries({ status: stages, priority: priori
     byId(field).add(new Option(label, value))
     filter(field)?.add(new Option(label, value))
   }
+}
+
+for (const key of filters) {
+  if (parameters.has(key)) filter(key).value = parameters.get(key)
 }
 
 function warning(text = '') {
@@ -210,6 +239,12 @@ function matches(task) {
 }
 
 function render() {
+  for (const link of byId('shortcuts').children) {
+    const id = link.dataset.shortcut
+    link.lastElementChild.textContent = tasks.filter(task => task.project === id && task.status !== 'done').length
+    link.lastElementChild.title = copy.workload
+    link.classList.toggle('chosen', filter('project').value === id)
+  }
   const selected = filters.filter(key => filter(key).value).length
   byId('filter-count').hidden = !selected
   byId('filter-count').textContent = selected
@@ -221,6 +256,9 @@ function render() {
   const visible = tasks.filter(matches)
   byId('matches').hidden = !filtered
   byId('summary').textContent = copy.matches + ' · ' + visible.length + ' / ' + tasks.length
+  if (section === 'calendar') return renderCalendar(visible)
+  if (section === 'projects') return renderProjects(visible)
+  if (section === 'team') return renderTeam(visible)
   const columns = document.createDocumentFragment()
   for (const [status, label] of Object.entries(stages)) {
     const column = node('section', 'column ' + status)
@@ -250,6 +288,162 @@ function render() {
     columns.append(column)
   }
   board.replaceChildren(columns)
+}
+
+window.addEventListener('pageshow', event => { if (event.persisted) refreshBoard() })
+
+function action(label, className, handler) {
+  const button = node('button', className)
+  button.title = label
+  button.setAttribute('aria-label', label)
+  button.addEventListener('click', handler)
+  return button
+}
+
+function rows(parent, items) {
+  for (const task of items) {
+    const row = node('button', 'entry ' + task.status)
+    row.dataset.id = task.id
+    row.addEventListener('click', () => openEditor(task.status, task))
+    const mark = node('span', 'mark')
+    mark.title = stages[task.status]
+    mark.setAttribute('aria-label', mark.title)
+    mark.setAttribute('role', 'img')
+    if (task.status === 'done') mark.append(icon('tick'))
+    const text = node('span', 'entry-text', taskTitle(task))
+    const detail = section === 'projects' ? members[task.member] : projects[task.project]
+    text.append(node('small', '', detail + ' · ' + stages[task.status]))
+    const late = task.status !== 'done' && task.due && task.due < day()
+    row.append(mark, text, node('span', late ? 'late' : 'entry-date', dueLabel(task)))
+    parent.append(row)
+  }
+}
+
+function group(key, id, label, tasks) {
+  const unit = node('section', 'unit')
+  unit.dataset[key === 'project' ? 'project' : 'owner'] = id
+  const head = node('div', 'unit-head')
+  if (key === 'project') {
+    if (id !== 'studio') unit.append(image(id, 'banner'))
+    else {
+      const studio = node('div', 'banner brand', 'Tempo')
+      studio.prepend(image('tempo', ''))
+      unit.append(studio)
+    }
+  } else if (id !== 'none') head.append(image(id, 'avatar', ''))
+  const add = action(copy.add + ' · ' + label, 'quiet square add-group', () => openEditor('todo', null, { [key]: id }))
+  add.append(icon('plus'))
+  const done = tasks.filter(task => task.status === 'done').length
+  head.append(node('h2', '', label), node('small', '', stages.done + ' ' + done + '/' + tasks.length), add)
+  unit.append(head)
+  rows(unit, tasks)
+  const link = node('a', 'open-board quiet', copy.open)
+  link.href = localLink('./', key, id)
+  link.append(icon('right'))
+  unit.append(link)
+  return unit
+}
+
+function renderProjects(visible) {
+  const stats = byId('stats')
+  stats.replaceChildren()
+  for (const [status, label] of Object.entries({ total: copy.total, ...stages })) {
+    const count = status === 'total' ? visible.length : visible.filter(item => item.status === status).length
+    const stat = node('div', 'stat ' + status, label)
+    stat.append(node('strong', '', String(count)))
+    stats.append(stat)
+  }
+  const projectsList = byId('projects')
+  projectsList.replaceChildren()
+  for (const id of ['pulse', 'orbit', 'sola', 'melt', 'studio']) {
+    const items = visible.filter(task => task.project === id)
+    if (items.length || byId('matches').hidden) projectsList.append(group('project', id, projects[id], items))
+  }
+}
+
+function renderTeam(visible) {
+  const chart = byId('workload')
+  const people = byId('people')
+  chart.replaceChildren(node('h2', '', copy.workload))
+  people.replaceChildren()
+  const counts = Object.keys(members).map(id => visible.filter(task => task.member === id && task.status !== 'done').length)
+  Object.entries(members).forEach(([id, label], index) => {
+    const track = node('div', 'track', label)
+    const bar = node('progress', '')
+    bar.max = Math.max(...counts, 1)
+    bar.value = counts[index]
+    bar.setAttribute('aria-label', label)
+    track.append(bar, String(bar.value))
+    chart.append(track)
+    const items = visible.filter(task => task.member === id)
+    if (items.length || byId('matches').hidden) people.append(group('member', id, label, items))
+  })
+}
+
+function isoDate(date) {
+  return [String(date.getFullYear()).padStart(4, '0'), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0')].join('-')
+}
+
+function changeMonth(offset) {
+  const date = new Date(selectedDate + 'T12:00:00')
+  date.setMonth(date.getMonth() + offset, 1)
+  selectedDate = isoDate(date)
+  render()
+}
+
+byId('next')?.addEventListener('click', () => changeMonth(1))
+byId('prev')?.addEventListener('click', () => changeMonth(-1))
+byId('today')?.addEventListener('click', () => { selectedDate = day(); render() })
+
+function renderCalendar(visible) {
+  const grid = byId('days')
+  const date = new Date(selectedDate + 'T12:00:00')
+  date.setDate(1)
+  const month = date.getMonth()
+  byId('month').textContent = date.toLocaleDateString(lang, { month: 'long', year: 'numeric' })
+  byId('prev').disabled = selectedDate.startsWith('0001-01')
+  byId('next').disabled = selectedDate.startsWith('9999-12')
+  grid.replaceChildren()
+  for (let i = 0; i < 7; i++) {
+    grid.append(node('span', 'weekday', new Date(2024, 0, i + 1).toLocaleDateString(lang, { weekday: 'short' })))
+  }
+  date.setDate(1 - (date.getDay() + 6) % 7)
+  do {
+    const key = isoDate(date)
+    const items = visible.filter(task => task.due === key)
+    const cell = action(longDateFormat.format(date) + ' · ' + items.length, 'day', () => {
+      selectedDate = key
+      render()
+      grid.querySelector('[aria-pressed=true]').focus({ preventScroll: true })
+    })
+    cell.disabled = date.getFullYear() < 1 || date.getFullYear() > 9999
+    cell.dataset.day = key
+    cell.setAttribute('aria-pressed', key === selectedDate)
+    if (key === day()) cell.setAttribute('aria-current', 'date')
+    if (date.getMonth() !== month) cell.classList.add('outside')
+    cell.append(node('b', '', String(date.getDate())))
+    const dots = node('span', 'dots')
+    for (const task of items.slice(0, 3)) dots.append(node('i', 'swatch ' + task.project))
+    if (items.length > 3) dots.append('+')
+    cell.append(dots)
+    grid.append(cell)
+    date.setDate(date.getDate() + 1)
+  } while (date.getMonth() === month || date.getDay() !== 1)
+  const agenda = byId('agenda')
+  const header = node('div', 'unit-head')
+  const add = action(copy.add, 'quiet square', () => openEditor('todo'))
+  add.id = 'add-day'
+  add.append(icon('plus'))
+  header.append(node('h2', '', longDateFormat.format(new Date(selectedDate + 'T12:00:00'))), add)
+  agenda.replaceChildren(header)
+  const items = visible.filter(task => task.due === selectedDate)
+  rows(agenda, items)
+  if (!items.length) agenda.append(node('p', 'empty', copy.free))
+  const undated = byId('undated')
+  const backlog = visible.filter(task => !task.due)
+  undated.hidden = backlog.length === 0
+  undated.replaceChildren(node('h2', 'unit-head', copy.noDate))
+  rows(undated, backlog)
 }
 
 function clearFilters() {
@@ -311,7 +505,7 @@ function updateCover() {
 }
 byId('project').addEventListener('change', updateCover)
 
-function openEditor(status, task = null) {
+function openEditor(status, task = null, defaults = {}) {
   editing = task
   byId('conflict').hidden = true
   form.reset()
@@ -322,10 +516,10 @@ function openEditor(status, task = null) {
   byId('title').value = task ? taskTitle(task) : ''
   byId('notes').value = task ? taskNotes(task) : ''
   byId('status').value = status
-  byId('due').value = task?.due || ''
-  byId('project').value = task?.project || filter('project').value || 'studio'
+  byId('due').value = task?.due ?? (section === 'calendar' ? selectedDate : '')
+  byId('project').value = task?.project || defaults.project || filter('project').value || 'studio'
   byId('priority').value = task?.priority || filter('priority').value || 'medium'
-  byId('member').value = task?.member || filter('member').value || 'none'
+  byId('member').value = task?.member || defaults.member || filter('member').value || 'none'
   byId('cover').checked = task?.cover ?? false
   updateCover()
   editor.showModal()
@@ -346,9 +540,10 @@ function confirmAction(title, reason, action, callback) {
 function commit(message, task) {
   persist()
   if (task && !matches(task)) clearSearch()
+  if (task?.due) selectedDate = task.due
   render()
   if (task) {
-    const card = board.querySelector('[data-id="' + task.id + '"]')
+    const card = document.querySelector('[data-id="' + task.id + '"]')
     card.focus({ preventScroll: true })
     card.scrollIntoView({ block: 'nearest', inline: 'nearest' })
   } else {
@@ -409,7 +604,7 @@ function endDrag() {
   dragging = null
 }
 
-board.addEventListener('dragstart', event => {
+board?.addEventListener('dragstart', event => {
   const card = event.target.closest('.card')
   if (!card) return
   dragging = tasks.find(task => task.id === card.dataset.id)
@@ -425,7 +620,7 @@ function nextCard(column, y) {
   }
 }
 
-board.addEventListener('dragover', event => {
+board?.addEventListener('dragover', event => {
   if (!dragging) return
   event.preventDefault()
   event.dataTransfer.dropEffect = 'move'
@@ -436,11 +631,11 @@ board.addEventListener('dragover', event => {
     nextCard(column, event.clientY)?.classList.add('before')
   }
 })
-board.addEventListener('dragleave', event => {
+board?.addEventListener('dragleave', event => {
   if (!board.contains(event.relatedTarget)) removeDropHint()
 })
-board.addEventListener('dragend', () => { endDrag(); refreshBoard() })
-board.addEventListener('drop', event => {
+board?.addEventListener('dragend', () => { endDrag(); refreshBoard() })
+board?.addEventListener('drop', event => {
   const column = event.target.closest('.column')
   if (!dragging || !column) return
   event.preventDefault()

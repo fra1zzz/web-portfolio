@@ -61,6 +61,7 @@ $('#copy').addEventListener('click',async () => {
   feedbackTimer = setTimeout(()=> {feedback.textContent=''},4000)
 })
 
+function initArchive(){
 const dialog = $('#reader')
 const sheet = $('.sheet')
 const image = sheet.querySelector('img')
@@ -145,23 +146,58 @@ if ('IntersectionObserver' in window) {
   inView=true
   runFilm()
 }
+}
+if($('#reader'))initArchive()
 
-const clock=document.querySelector('.local-time time')
-const localeClock=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Moscow'})
-function updateClock(){clock.textContent=localeClock.format(new Date())}
-updateClock()
-setInterval(updateClock,15000)
-const chat=$('.contact-actions .blue')
-const chatUrl=chat.href
-const mail=$('.email')
-const emailUrl=mail.href
-const draft=$('.draft')
-for(const topic of document.querySelectorAll('.topics button')) topic.addEventListener('click',()=>{
-  const selected=topic.getAttribute('aria-pressed')!=='true'
-  for(const btn of document.querySelectorAll('.topics button')) btn.setAttribute('aria-pressed',String(selected && topic===btn))
-  const message=selected?topic.dataset.brief:''
-  draft.textContent=message
-  draft.hidden=!selected
-  chat.href=chatUrl+(selected?'?text='+encodeURIComponent(message):'')
-  mail.href=emailUrl+(selected?'?body='+encodeURIComponent(message):'')
-})
+function monitor(){
+  const device=$('.device')
+  const tuner=$('#tuner')
+  const power=$('.power')
+  const views=Array.from(device.querySelectorAll('.sculpt,.broadcast'))
+  let index=0
+  function select(step){
+    index=(index+step+views.length)%views.length
+    views.forEach((v,i)=>{v.hidden=i!==index;v.inert=i!==index})
+    tuner.textContent=index?String(index).padStart(2,'0')+' / '+views[index].querySelector('span').textContent.trim():tuner.dataset.title
+    device.classList.remove('off')
+    power.setAttribute('aria-pressed','true')
+    const screen=$('.screen')
+    screen.classList.remove('swap')
+    requestAnimationFrame(()=>requestAnimationFrame(()=>screen.classList.add('swap')))
+  }
+  for(const key of document.querySelectorAll('[data-channel]'))key.addEventListener('click',()=>select(Number(key.dataset.channel)))
+  power.addEventListener('click',()=>{
+    if(device.classList.contains('off')) select(0)
+    else{
+      device.classList.add('off')
+      views[index].inert=true
+      power.setAttribute('aria-pressed','false')
+      tuner.textContent=ru?'Экран выключен':'Screen off'
+    }
+  })
+}
+if($('.device'))monitor()
+
+function brief(){
+  const choices=[...document.querySelectorAll('[data-brief]')]
+  const fields=['goal','timing','budget'].map(key=>$('#'+key))
+  const send=$('#send'),mail=$('#mail')
+  const chat=send.href,email=mail.href
+  const type=new URLSearchParams(location.search).get('type')
+  let selected=choices.find(btn=>btn.dataset.brief===type)
+  const labels=ru?['Задача','Срок','Бюджет']:['Goal','Deadline','Budget']
+  function compose(){
+    for(const choice of choices)choice.setAttribute('aria-pressed',String(selected===choice))
+    const intro=ru?'Привет, Данила! Хочу обсудить проект.':'Hi Danila! I’d like to discuss a project.'
+    const parts=[intro,selected?.textContent,...fields.map((el,i)=>el.value.trim()?labels[i]+' — '+el.value.trim():'')]
+    const text=parts.filter(Boolean).join('\n')
+    $('#draft').textContent=text
+    const enc=encodeURIComponent(text.replace(/[\uD800-\uDFFF]/gu,'�'))
+    send.href=chat+'?text='+enc
+    mail.href=email+'?body='+enc
+  }
+  for(const el of fields)el.addEventListener('input',compose)
+  for(const btn of choices)btn.addEventListener('click',()=>{selected=selected===btn?null:btn;compose()})
+  compose()
+}
+if($('#draft'))brief()

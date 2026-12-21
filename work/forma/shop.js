@@ -23,9 +23,20 @@ let bag = readBag()
 let stereo
 let panel
 
+const order = $('.order')
+const checkout = order?.dataset.page === 'checkout'
+const selectionKey = 'forma-f01:selection'
+const route = page => page + (ru ? '?lang=ru' : '')
+
 if (ru) {
   document.documentElement.lang = 'ru'
-  document.title = 'FORMA F–01 · Беспроводные наушники'
+  document.title = 'FORMA · ' + ($('h1').dataset.ru || (photo ? 'Собрать F–01' : 'Беспроводные наушники'))
+  $('#language').href = location.pathname
+  for (const link of $$('a:not(#back, #language)')) {
+    const url = new URL(link.href)
+    url.searchParams.set('lang', 'ru')
+    link.href = url.href
+  }
   $('#back').href = '../../ru/#work'
   $$('[data-ru]').forEach(node => { node.textContent = node.dataset.ru })
   $$('[data-aria-ru]').forEach(node => node.setAttribute('aria-label', node.dataset.ariaRu))
@@ -75,10 +86,17 @@ function writeBag() {
     saved = false
   }
   counter()
+  if ($('#notice')) $('#notice').textContent = saved ? '' : t('Enable browser storage and try again.', 'Разрешите хранение данных в браузере и повторите попытку.')
+  return saved
 }
 
 function updateSet() {
   const item = selection()
+  try {
+    sessionStorage.setItem(selectionKey, item.id)
+  } catch {
+    $('#notice').textContent = t('Selection cannot be saved in this browser.', 'Браузер не сохраняет выбор.')
+  }
   const file = item.color + '.webp'
   if (file !== photo.getAttribute('src')) {
     photo.src = file
@@ -214,16 +232,21 @@ function updateAmount() {
   $('#amount').textContent = amount()
 }
 
-function showBag(checkout = false, limit = false) {
-  const title = checkout ? t('Test order', 'Тестовый заказ') : t('Shopping bag', 'Корзина')
-  openPanel(checkout ? 'checkout' : 'basket', title)
-  if (!saved) body.append(node('p', t('Your browser couldn’t save this bag. Changes will last for this visit only.', 'Браузер не смог сохранить корзину. Изменения действуют до обновления страницы.')))
+function action(label, page, style = 'primary') {
+  const link = node('a', label, style)
+  link.href = route(page)
+  foot.append(link)
+}
+
+function showBag() {
+  body.replaceChildren()
+  foot.replaceChildren()
+  if (!saved) $('#notice').textContent = t('Could not read the saved bag. Check browser storage.', 'Не удалось прочитать корзину. Проверьте настройки браузера.')
   if (!bag.length) {
     body.append(node('p', t('Your bag is empty', 'Корзина пуста'), 'tall'))
-    foot.append(control(t('Choose a finish', 'Выбрать отделку'), () => room.close(), 'primary'))
+    action(t('Choose a finish', 'Выбрать отделку'), 'product.html')
     return
   }
-  if (limit) body.append(node('p', t('You can add up to 99 of each set.', 'В корзине может быть до 99 одинаковых комплектов.')))
   bag.forEach(item => body.append(bagLine(item, !checkout)))
   const total = node('div', '', 'row')
   const sum = node('strong', amount())
@@ -234,68 +257,104 @@ function showBag(checkout = false, limit = false) {
   if (checkout) {
     body.append(node('p', t('This is a test checkout. Nothing will be charged or shipped.', 'Это тестовое оформление. Оплаты и доставки не будет.')))
     foot.append(control(t('Place test order', 'Подтвердить тестовый заказ'), complete, 'primary'))
-    foot.append(control(t('Back to bag', 'Вернуться в корзину'), () => showBag(), 'secondary'))
+    action(t('Back to bag', 'Вернуться в корзину'), 'bag.html', 'secondary')
   } else {
-    foot.append(control(t('Checkout', 'Оформить заказ'), () => showBag(true), 'primary'))
-    foot.append(control(t('Continue shopping', 'Продолжить покупки'), () => room.close(), 'secondary'))
+    action(t('Checkout', 'Оформить заказ'), 'checkout.html')
+    action(t('Continue shopping', 'Продолжить покупки'), 'product.html', 'secondary')
   }
 }
 
 function complete() {
   const total = amount()
+  const previous = bag
   bag = []
-  writeBag()
-  openPanel('receipt', t('Test order complete', 'Тестовый заказ оформлен'))
-  body.append(node('p', t('Order total ', 'Сумма заказа ') + total, 'tall'))
+  if (!writeBag()) {
+    bag = previous
+    counter()
+    return
+  }
+  const title = $('h1')
+  title.tabIndex = -1
+  title.textContent = t('Test order complete', 'Тестовый заказ оформлен')
+  title.focus()
+  body.replaceChildren(node('p', t('Order total ', 'Сумма заказа ') + total, 'tall'))
   body.append(node('p', t('No payment was taken. The order stayed on this device.', 'Деньги не списаны. Заказ остался на этом устройстве.')))
-  foot.append(control(t('Back to F–01', 'К модели F–01'), () => room.close(), 'primary'))
+  foot.replaceChildren()
+  action(t('Back to F–01', 'К модели F–01'), 'product.html')
 }
 
-$('#add').addEventListener('click', () => {
+function addSet() {
   const item = selection()
   const existing = bag.find(other => other.id === item.id)
-  if (existing?.qty === maxItems) return showBag(false, true)
+  if (existing?.qty === maxItems) {
+    $('#notice').textContent = t('You can add up to 99 of each set.', 'В корзине может быть до 99 одинаковых комплектов.')
+    return
+  }
   if (existing) existing.qty++
   else bag.push(item)
-  writeBag()
-  showBag()
-})
+  if (writeBag()) location.assign(route('bag.html'))
+  else {
+    bag = readBag()
+    counter()
+  }
+}
 
-$('#bag').addEventListener('click', () => showBag())
-$('#specs').addEventListener('click', () => showInfo('specs'))
-$('#included').addEventListener('click', () => showInfo('included'))
-$('#zoom').addEventListener('click', () => inspect(0))
-$$('#details button').forEach(button => button.addEventListener('click', () => inspect(Number(button.dataset.detail))))
-$$('input').forEach(input => input.addEventListener('change', updateSet))
-$('#close').addEventListener('click', () => room.close())
-room.addEventListener('click', event => {
-  if (event.target === room) room.close()
-})
-room.addEventListener('keydown', event => {
-  if (panel !== 'viewer' || !['ArrowRight', 'ArrowLeft'].includes(event.key)) return
-  event.preventDefault()
-  const views = $$('.detailNav button')
-  const index = views.findIndex(button => button.getAttribute('aria-pressed') === 'true')
-  const step = event.key === 'ArrowRight' ? 1 : -1
-  const next = views[(index + step + views.length) % views.length]
-  next.click()
-  next.focus()
-})
-window.addEventListener('storage', event => {
-  if (event.key !== bagKey && event.key !== null) return
+function setupProduct() {
+  let stored
+  try {
+    stored = sessionStorage.getItem(selectionKey)
+  } catch {
+    stored = null
+  }
+  const [last, ...extras] = (stored || 'silver').split('.')
+  const requested = new URLSearchParams(location.search).get('finish')
+  const color = Object.hasOwn(colors, requested) ? requested : last
+  for (const radio of $$('.swatches input')) radio.checked = radio.value === (Object.hasOwn(colors, color) ? color : 'silver')
+  for (const box of $$('.extras input')) box.checked = extras.includes(box.value)
+  updateSet()
+  $('#add').addEventListener('click', addSet)
+  $('#specs').addEventListener('click', () => showInfo('specs'))
+  $('#included').addEventListener('click', () => showInfo('included'))
+  $('#zoom').addEventListener('click', () => inspect(0))
+  $$('#details button').forEach(button => button.addEventListener('click', () => inspect(Number(button.dataset.detail))))
+  $$('input').forEach(input => input.addEventListener('change', updateSet))
+  $('#close').addEventListener('click', () => room.close())
+  room.addEventListener('click', event => {
+    if (event.target === room) room.close()
+  })
+  room.addEventListener('keydown', event => {
+    if (panel !== 'viewer' || !['ArrowRight', 'ArrowLeft'].includes(event.key)) return
+    event.preventDefault()
+    const views = $$('.detailNav button')
+    const index = views.findIndex(button => button.getAttribute('aria-pressed') === 'true')
+    const step = event.key === 'ArrowRight' ? 1 : -1
+    const next = views[(index + step + views.length) % views.length]
+    next.click()
+    next.focus()
+  })
+}
+
+function refresh() {
   bag = readBag()
   counter()
-  if (room.open && ['basket', 'checkout'].includes(panel)) showBag()
+  if (order) {
+    $('h1').textContent = checkout ? t('Test order', 'Тестовый заказ') : t('Shopping bag', 'Корзина')
+    showBag()
+  }
+}
+window.addEventListener('storage', event => {
+  if (event.key === bagKey || event.key === null) refresh()
 })
+window.addEventListener('pageshow', event => { if (event.persisted) refresh() })
 
 // Three stereo positions, each held for four seconds. No audio files or network requests.
 const wave = $('#wave')
 const player = $('#stereo')
 const played = $('#testLabel')
-const testLabel = played.textContent
+const testLabel = played?.textContent
 const clock = $('#clock')
-player.setAttribute('aria-label', testLabel)
-const bars = Array.from({ length: 52 }, (_, i) => {
+player?.setAttribute('aria-label', testLabel)
+const bars = wave && Array.from({ length: 52 }, (_, i) => {
   const bar = document.createElementNS('http://www.w3.org/2000/svg', 'path')
   const h = Math.round(2 + 13 * Math.abs(Math.sin(i * 3.4) * Math.cos(i * 1.53)))
   bar.setAttribute('d', 'M' + (i * 4 + 2) + ' ' + (16 - h) + 'v' + (h * 2))
@@ -309,7 +368,7 @@ function stopTest() {
   stereo.context.close()
   stereo = null
   player.setAttribute('aria-pressed', 'false')
-  player.setAttribute('aria-label', testLabel)
+  player?.setAttribute('aria-label', testLabel)
   clock.textContent = '0:12'
   played.textContent = testLabel
   bars.forEach(bar => bar.removeAttribute('stroke'))
@@ -356,9 +415,10 @@ function playTest() {
     played.textContent = t('Audio unavailable', 'Нет звука')
   }
 }
-player.addEventListener('click', playTest)
+player?.addEventListener('click', playTest)
 window.addEventListener('pagehide', stopTest)
 document.addEventListener('visibilitychange', () => { if (document.hidden) stopTest() })
 
 counter()
-updateSet()
+if (photo) setupProduct()
+if (order) showBag()

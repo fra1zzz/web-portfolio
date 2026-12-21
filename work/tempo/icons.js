@@ -1,4 +1,7 @@
 const paths = {
+  projects: 'M3 5h7l2 3h9v12H3zM3 11h18',
+  team: 'M12 8a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM2 20q0-6 6.5-6t6.5 6M16 5a3.5 3.5 0 0 1 0 7m1 2q5 0 5 6',
+  right: 'M4 12h16M13 5l7 7-7 7',
   left: 'M20 12H4M11 5l-7 7 7 7',
   plus: 'M5 12h14M12 5v14',
   close: 'M6 6l12 12M6 18L18 6',
