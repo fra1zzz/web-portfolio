@@ -25,7 +25,7 @@ document.addEventListener('keydown',event => {
   }
 })
 function setLanguageLinks() {
-  const anchors = ['#work','#archive','#lab','#techpacks','#services','#contact']
+  const anchors = ['#work','#archive','#techpacks','#services','#contact']
   for (const link of document.querySelectorAll('.langs a')) {
     link.hash = anchors.includes(location.hash) ? location.hash : ''
   }
@@ -128,32 +128,40 @@ sheet.addEventListener('touchend',event=>{
 },{passive:true})
 
 const video = $('video')
-const toggle = $('#film-toggle')
-let paused = reduced.matches || navigator.connection?.saveData
-let inView = false
-function syncFilm(){
-  toggle.classList.toggle('playing',!video.paused)
-  toggle.setAttribute('aria-label',video.paused ? (ru?'Запустить видео':'Play background video') : (ru?'Остановить видео':'Pause background video'))
-}
+const motionAllowed=()=>!reduced.matches && !navigator.connection?.saveData
+let inView=false
 function runFilm(){
-  if (paused || !inView || document.hidden) video.pause()
-  else video.play().catch(syncFilm)
+  if(!motionAllowed() || !inView || document.hidden) video.pause()
+  else video.play().catch(()=>{ /* The poster remains visible when autoplay is blocked. */ })
 }
-toggle.addEventListener('click',()=>{
-  paused=!video.paused
-  inView=true
-  runFilm()
-})
-video.addEventListener('play',syncFilm)
-video.addEventListener('pause',syncFilm)
 document.addEventListener('visibilitychange',runFilm)
-reduced.addEventListener('change',()=>{if(reduced.matches){paused=true;runFilm()}})
+reduced.addEventListener('change',runFilm)
 if ('IntersectionObserver' in window) {
   new IntersectionObserver(([entry])=>{
     inView=entry.isIntersecting
     runFilm()
-  },{rootMargin:'90px'}).observe(video)
+  }).observe(video)
 } else {
   inView=true
   runFilm()
 }
+
+const clock=document.querySelector('.local-time time')
+const localeClock=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Moscow'})
+function updateClock(){clock.textContent=localeClock.format(new Date())}
+updateClock()
+setInterval(updateClock,15000)
+const chat=$('.contact-actions .blue')
+const chatUrl=chat.href
+const mail=$('.email')
+const emailUrl=mail.href
+const draft=$('.draft')
+for(const topic of document.querySelectorAll('.topics button')) topic.addEventListener('click',()=>{
+  const selected=topic.getAttribute('aria-pressed')!=='true'
+  for(const btn of document.querySelectorAll('.topics button')) btn.setAttribute('aria-pressed',String(selected && topic===btn))
+  const message=selected?topic.dataset.brief:''
+  draft.textContent=message
+  draft.hidden=!selected
+  chat.href=chatUrl+(selected?'?text='+encodeURIComponent(message):'')
+  mail.href=emailUrl+(selected?'?body='+encodeURIComponent(message):'')
+})

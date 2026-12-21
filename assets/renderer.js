@@ -9,7 +9,7 @@ const ring = (r,a,z)=>[r*cos(a),r*sin(a),z]
 
 function center(t,kind) {
   if (kind===0) return ring(.48+.19*cos(5*t), 2*t+.86, .215*sin(5*t))
-  if (kind===1) return ring(.61+.075*sin(4*t), t, .245*sin(3*t))
+  if (kind===1) return ring(.34,t,0)
   return ring(.52+.20*cos(5*t), 2*t+.15, .252*sin(5*t))
 }
 
@@ -38,10 +38,19 @@ function mesh(kind,m,n) {
         x=r*cosine[j]+.32*horn+.17*rim
         y=r*sine[j]+.1*horn-.08*rim
       } else if (kind===1) {
-        const w=t*2
-        const a=.27*cos(v), b=.088*sin(v)
-        x=a*cos(w)-b*sin(w)
-        y=b*cos(w)+a*sin(w)
+        // A twisted eight-point star with alternating blade lengths and a hollow core.
+        const outer=(1+cosine[j])*.5
+        const flare=(1-Math.sqrt(max(0,(1-cos(8*t))*.5)+.0005))**2
+        const petal=.24+.23*(1+cos(4*t))*.5
+        const ridge=.042*sin(8*t+v*2)
+        const r=.31+.23*cosine[j]+petal*flare*outer**2+ridge*outer
+        const angle=t+.85*r-.27+.15*sine[j]
+        const z=(.19+.062*cos(8*t-v))*sine[j]+.13*sin(4*t+.8)*outer+.05*sin(8*t)*outer
+        const offset=(i*n+j)*6
+        vertices[offset]=r*cos(angle)
+        vertices[offset+1]=r*sin(angle)
+        vertices[offset+2]=z
+        continue
       } else {
         const r=.122+.025*cos(5*t+2*v)
         x=r*cos(v)
@@ -113,6 +122,8 @@ void main(){
   color+=1.3*pow(max(0.,dot(r,normalize(vec3(.15,.83,.4)))),90.);
   color+=.75*pow(max(0.,dot(r,normalize(vec3(-.69,.45,-.58)))),125.);
   color=mix(color,steel*.69,fres*.59);
+  color+=vec3(.16,.27,.87)*band(h+.38,.04,.18)*smoothstep(-.4,.85,-r.x)*metal.b;
+  color+=vec3(.27,.34,.65)*fres*metal.b;
   gl_FragColor=vec4(color,1.);
 }`
 

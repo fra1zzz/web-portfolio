@@ -15,17 +15,17 @@ for (const [lang, file] of [['en','index.html'],['ru','ru/index.html']]) {
     const card = html.match(/property="og:image" content="([^"]+)"/)?.[1]
     assert.equal(card, root + 'assets/share' + (lang === 'ru' ? '-ru' : '') + '.jpg')
     assert.ok(existsSync(card.slice(root.length)))
-    for (const id of ['work','services','archive','lab','contact']) {
+    for (const id of ['work','services','archive','contact']) {
       assert.ok(html.includes('id="' + id + '"'))
     }
-    assert.doesNotMatch(html, /fra1zzz\.github\.io\/work\/|poster.lab|<video[^>]*\bcontrols\b/i)
+    assert.doesNotMatch(html, /fra1zzz\.github\.io\/work\/|poster.lab|site.studio|film-toggle|data-reset|<video[^>]*\bcontrols\b/i)
     assert.match(html, /<canvas id="sculpture"/)
-    for (const demo of ['sova','forma','tempo','atelier']) {
+    for (const demo of ['sova','forma','tempo','prism']) {
       assert.ok(html.includes('href="'+(lang==='ru'?'../':'./')+'work/'+demo+'/'+(lang==='ru'?'?lang=ru':'')+'"'))
       assert.ok(existsSync('work/'+demo+'/index.html'))
     }
     assert.match(html, /mailto:iifraiziid@gmail\.com/)
-    assert.match(html, /https:\/\/t\.me\/fra1zw/)
+    assert.match(html, /https:\/\/t\.me\/fra1zsesign/)
     assert.doesNotMatch(html, /chai[hxk]|chaikh|чайхон|<iframe|<form\b|src="https?:/i)
     const packs = [...html.matchAll(/data-pages="([^"]+)"/g)]
     assert.equal(packs.length, 8)

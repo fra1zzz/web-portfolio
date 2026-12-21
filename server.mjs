@@ -26,9 +26,9 @@ const types = {
 
 function publicPath(path) {
   if (pages.has(path)) return pages.get(path);
-  const demo = /^\/work\/(?:forma|sova|tempo|atelier)\//.test(path);
+  const demo = /^\/work\/(?:forma|sova|tempo|prism)\//.test(path);
   if (demo && path.endsWith('/')) path += 'index.html';
-  const demoIndex = /^\/work\/(?:forma|sova|tempo|atelier)\/index\.html$/.test(path);
+  const demoIndex = /^\/work\/(?:forma|sova|tempo|prism)\/index\.html$/.test(path);
   if (!demoIndex && (!(demo || path.startsWith('/assets/')) || !assets[extname(path).toLowerCase()])) return;
   // Only literal filename segments. Never normalize a raw URL into a public path.
   const parts = path.slice(1).split('/');

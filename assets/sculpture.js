@@ -3,11 +3,27 @@ const canvas = document.getElementById('sculpture')
 const holder = canvas.closest('.showpiece')
 const ru = document.documentElement.lang === 'ru'
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-const names = ru ? ['Шип','Орбита','Волна'] : ['Thorn','Orbit','Wave']
+const names = ru ? ['Шип','Нова','Волна'] : ['Thorn','Nova','Wave']
 const finishes = {silver:[.93,.96,1],blue:[.12,.31,.98],rose:[1,.64,.48]}
 let width,height,worker,renderer,latest
-let busy=false
-let x=.27,y=-.38,kind=0,dx=0,dy=0,active,frame,prevTime
+let busy=false,tiltX=0,tiltY=0,targetX=0,targetY=0,tiltFrame
+function settle(){
+  tiltX+=(targetX-tiltX)*.12
+  tiltY+=(targetY-tiltY)*.12
+  draw()
+  tiltFrame=hypot(tiltX-targetX,tiltY-targetY)>.001 ? requestAnimationFrame(settle) : null
+}
+function tilt(a,b){
+  if(reduced.matches || active) return
+  targetX=a
+  targetY=b
+  if(!tiltFrame) tiltFrame=requestAnimationFrame(settle)
+}
+canvas.addEventListener('pointermove',e=>{
+  if(e.pointerType==='mouse' && !e.buttons) tilt((.5-e.offsetY/canvas.clientHeight)*.54,(e.offsetX/canvas.clientWidth-.5)*.8)
+})
+canvas.addEventListener('pointerleave',()=>tilt(0,0))
+let x=.27,y=-.38,kind=1,dx=0,dy=0,active,frame,prevTime
 const view=canvas.getContext('2d')
 async function useLocalRenderer(){
   worker?.terminate()
@@ -45,9 +61,10 @@ function startRenderer(){
   }
 }
 function draw() {
-  const cx=cos(x),sx=sin(x),cy=cos(y),sy=sin(y)
+  const px=x+tiltX, py=y+tiltY
+  const cx=cos(px),sx=sin(px),cy=cos(py),sy=sin(py)
   latest={width,height,kind,matrix:[cy,sx*sy,-cx*sy, 0,cx,sx, sy,-sx*cy,cx*cy],
-    tone:finishes[holder.dataset.finish],scale:[.84,.98,1.06][kind]}
+    tone:finishes[holder.dataset.finish],scale:[.84,.96,1.06][kind]}
   // Only queue the newest pointer position when the GPU is busy.
   if(renderer) renderer(latest)
   else if(worker && !busy) {
@@ -74,10 +91,14 @@ function glide(time){
   if(hypot(dx,dy)>.0005 && !active && !reduced.matches) frame=requestAnimationFrame(glide)
 }
 function stop(){cancelAnimationFrame(frame);dx=dy=0}
-function reset(){stop();x=.27;y=-.38;draw()}
+function reset(){stop();cancelAnimationFrame(tiltFrame);tiltFrame=null;tiltX=tiltY=0;x=.27;y=-.38;draw()}
 canvas.addEventListener('pointerdown',e=>{
   if (active || e.button!==0) return
   stop()
+  cancelAnimationFrame(tiltFrame)
+  tiltFrame=null
+  x+=tiltX;y+=tiltY
+  tiltX=tiltY=0
   canvas.setPointerCapture(e.pointerId)
   active={id:e.pointerId,x:e.clientX,y:e.clientY,time:e.timeStamp}
   canvas.classList.add('grabbing')
@@ -102,7 +123,7 @@ canvas.addEventListener('lostpointercapture',e=>{
   active=null
 })
 canvas.addEventListener('keydown',e=>{
-  if(e.key==='Home') reset()
+  if(e.key==='Home') {e.preventDefault();reset();return}
   if(!['ArrowRight','ArrowLeft','ArrowUp','ArrowDown'].includes(e.key)) return
   e.preventDefault();stop()
   y+=e.key==='ArrowRight' ? 0.24 : e.key==='ArrowLeft' ? -0.24 : 0
@@ -112,6 +133,7 @@ canvas.addEventListener('keydown',e=>{
 for(const el of holder.querySelectorAll('[data-tone]')) {
   el.addEventListener('click',()=>{
     holder.dataset.finish=el.dataset.tone
+    document.documentElement.dataset.metal=el.dataset.tone
     for (const item of holder.querySelectorAll('[data-tone]')) item.setAttribute('aria-pressed',String(item===el))
     draw()
   })
@@ -121,6 +143,6 @@ for(const btn of holder.querySelectorAll('[data-model]')) btn.addEventListener('
   holder.querySelector('output').textContent=names[kind]
   reset()
 })
-holder.querySelector('[data-reset]').addEventListener('click',reset)
+
 startRenderer()
 size()

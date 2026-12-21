@@ -9,9 +9,9 @@ Web design, development and selected fashion work. Rotate the procedural 3D scul
 - [SOVA](work/sova/) — explore a cabin, plan a stay and manage a simulated reservation.
 - [FORMA](work/forma/) — configure headphones, test stereo sound and try checkout.
 - [Tempo](work/tempo/) — manage a local project board with drag and drop and filters.
-- [Site Studio](work/atelier/) — design a homepage hero, preview it at two widths and export standalone HTML.
+- [Prism](work/prism/) — design a live background with three effects. Save a 4K PNG or standalone HTML.
 
-These are independent portfolio concepts. They do not process real orders, bookings or payments. Site Studio processes custom images locally. Add `?lang=ru` to any project URL for Russian.
+These are independent portfolio concepts. They do not process real orders, bookings or payments. Prism renders backgrounds locally. Add `?lang=ru` to any project URL for Russian.
 
 ## Development
 
