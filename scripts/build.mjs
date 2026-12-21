@@ -192,7 +192,7 @@ for (const lang of ['en','ru']) {
     <h1 class="skip">${title.replaceAll('&','&amp;')}</h1>
     <div class="slides" aria-live="polite">
     ${examples.map(([key,label],i)=>`<article class="scene" ${i?'hidden':''}>
-      <picture><source media="(max-width: 700px) and (orientation: portrait)" srcset="${a}${key}-700.webp"><img class="art" alt="" src="${covers[i]}" loading="${i?'lazy':'eager'}" fetchpriority="${i?'low':'high'}"></picture>
+      <picture><source media="(max-width: 700px) and (max-aspect-ratio: 4/5)" srcset="${a}${key}-700.webp"><img class="art" alt="" src="${covers[i]}" loading="${i?'lazy':'eager'}" fetchpriority="${i?'low':'high'}"></picture>
       <div class="credits">
         <p>${types[i]}</p>
         <h2><a href="${demo(key)}">${label}</a></h2>
