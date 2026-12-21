@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 290">
+  <title>Melt • Gelato club</title>
+  <rect width="640" height="290" fill="#ffa8d5"/>
+  <g fill="#632389" transform="translate(24 20) scale(.86 .94) rotate(-7 200 170)">
+    <path d="M-4 199Q9 42 53 53Q77 54 88 117Q129 31 159 56Q185 71 177 196Q170 221 135 203L131 144Q85 252 63 148L48 209Q32 226 -4 199Z"/>
+    <path fill-rule="evenodd" d="M226 81Q289 69 293 130Q294 151 230 154Q226 177 252 164Q291 145 290 179Q286 203 245 210Q177 220 181 152Q183 94 226 81ZM229 129Q260 129 244 112Q234 105 229 129Z"/>
+    <path d="M299 189L304 59Q308 29 347 42L343 187Q337 222 299 208Z"/>
+    <path d="M365 90Q366 53 413 55L412 88Q452 83 447 119L415 128L414 162Q445 145 444 185Q441 206 406 209Q353 220 366 134Q342 137 349 103Q351 90 365 90Z"/>
+  </g>
+  <g transform="translate(549 132) rotate(18)" stroke="#3b175b" stroke-width="6">
+    <g fill="#fff6e3"><ellipse cy="-84" rx="36" ry="74" transform="rotate(0)"/><ellipse cy="-84" rx="36" ry="74" transform="rotate(36)"/><ellipse cy="-84" rx="36" ry="74" transform="rotate(72)"/><ellipse cy="-84" rx="36" ry="74" transform="rotate(108)"/><ellipse cy="-84" rx="36" ry="74" transform="rotate(144)"/><ellipse cy="-84" rx="36" ry="74" transform="rotate(180)"/><ellipse cy="-84" rx="36" ry="74" transform="rotate(216)"/><ellipse cy="-84" rx="36" ry="74" transform="rotate(252)"/><ellipse cy="-84" rx="36" ry="74" transform="rotate(288)"/><ellipse cy="-84" rx="36" ry="74" transform="rotate(324)"/></g>
+    <circle r="88" fill="#ffbf3e"/>
+    <g fill="#3b175b"><ellipse cx="-23" cy="-19" rx="5" ry="14"/><ellipse cx="22" cy="-19" rx="5" ry="14"/></g>
+    <path d="M-45 16 Q-4 85 48 13m-100 7 11 -10m83 -3 15 11" fill="none" stroke-linecap="round"/>
+  </g>
+  <text x="105" y="268" font-family="Arial,sans-serif" font-weight="bold" font-size="21" letter-spacing="6" fill="#592285" transform="rotate(-7 105 268)">GELATO CLUB</text>
+</svg>

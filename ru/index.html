@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Данила Дометов — дизайн и разработка сайтов | FRA1Z</title>
-  <meta name="description" content="Данила Дометов, веб-дизайнер и разработчик. Делаю сайты, интернет-магазины и веб-приложения. Четыре интерактивных примера, редактор постеров и техпаки FRA1Z.">
+  <meta name="description" content="Данила Дометов, веб-дизайнер и разработчик. Делаю сайты, интернет-магазины и веб-приложения. Четыре интерактивных примера, конструктор сайтов и техпаки FRA1Z.">
   <meta name="theme-color" content="#f7f8fa">
   <link rel="canonical" href="https://fra1zzz.github.io/web-portfolio/ru/">
   <link rel="alternate" hreflang="en" href="https://fra1zzz.github.io/web-portfolio/">
@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://fra1zzz.github.io/web-portfolio/ru/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Данила Дометов — дизайн и разработка сайтов | FRA1Z">
-  <meta property="og:description" content="Данила Дометов, веб-дизайнер и разработчик. Делаю сайты, интернет-магазины и веб-приложения. Четыре интерактивных примера, редактор постеров и техпаки FRA1Z.">
+  <meta property="og:description" content="Данила Дометов, веб-дизайнер и разработчик. Делаю сайты, интернет-магазины и веб-приложения. Четыре интерактивных примера, конструктор сайтов и техпаки FRA1Z.">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:image" content="https://fra1zzz.github.io/web-portfolio/assets/share-ru.jpg">
   <meta property="og:image:width" content="1200">
@@ -23,10 +23,11 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/style.css">
-  <link rel="stylesheet" href="../assets/poster.css">
+  <link rel="stylesheet" href="../assets/studio.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://fra1zzz.github.io/web-portfolio/ru/","name":"Данила Дометов — дизайн и разработка сайтов | FRA1Z","inLanguage":"ru","mainEntity":{"@type":"Person","name":"Данила Дометов","alternateName":"fra1z","url":"https://fra1zzz.github.io/web-portfolio/","jobTitle":"Веб-дизайнер и разработчик","sameAs":["https://t.me/fra1zw"]}}</script>
   <script type="module" src="../assets/main.js"></script>
-  <script type="module" src="../assets/poster.js"></script>
+  <script type="module" src="../assets/sculpture.js"></script>
+  <script type="module" src="../assets/studio.js"></script>
 </head>
 <body id="top">
   <a class="skip" href="#work">К проектам</a>
@@ -34,7 +35,7 @@
     <a class="wordmark" href="#top" aria-label="FRA1Z — В начало">fra1z<svg aria-hidden="true" class="i i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke="none" fill="currentColor" d="M12 0C13.6 9.5 14.5 10.4 24 12 14.5 13.6 13.6 14.5 12 24 10.4 14.5 9.5 13.6 0 12 9.5 10.4 10.4 9.5 12 0Z"/></svg></a>
     <nav id="nav" aria-label="Навигация">
       <a href="#work">Проекты</a>
-      <a href="#lab">Poster Lab</a>
+      <a href="#lab">Конструктор</a>
       <a href="#services">Услуги</a>
       <a href="#archive">Архив</a>
     </nav>
@@ -57,12 +58,19 @@
         </div>
       </div>
       <div class="showpiece" data-finish="silver">
-        <div class="metal">
-          <img width="1254" height="1254" src="../assets/chrome.webp" srcset="../assets/chrome-660.webp 660w, ../assets/chrome.webp 1254w" sizes="(max-width: 700px) min(81vw, 360px), min(42vw, 704px)" fetchpriority="high" alt="">
-        </div>
-        <div class="swatches" role="group" aria-label="Материал скульптуры">
+        <canvas id="sculpture" width="640" height="600" tabindex="0" role="img" aria-label="3D-скульптура. Вращайте мышью, пальцем или стрелками. Home сбрасывает вид."></canvas>
+        <div class="model-tools">
+          <div class="model-select">
+            <button data-model="-1" aria-label="Предыдущая форма"><svg aria-hidden="true" class="i i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button>
+            <output>Шип</output>
+            <button data-model="1" aria-label="Следующая форма"><svg aria-hidden="true" class="i i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button>
+          </div>
+          <button data-reset title="Сбросить поворот" aria-label="Сбросить поворот"><svg aria-hidden="true" class="i i-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 5C2 5 1 11 2.5 15M2.5 15L2 10M2.5 15L7 13M17 19c5 0 6-6 4.5-10M21.5 9l.5 5m-.5-5L17 11"/></svg></button>
+          <div class="swatches" role="group" aria-label="Материал скульптуры">
           <button data-tone="silver" title="Хром" aria-label="Хром" aria-pressed="true"></button><button data-tone="blue" title="Кобальт" aria-label="Кобальт" aria-pressed="false"></button><button data-tone="rose" title="Розовое золото" aria-label="Розовое золото" aria-pressed="false"></button>
+          </div>
         </div>
+        <span class="drag-hint">Вращайте в 3D</span>
       </div>
     </section>
     <section class="wrap work" id="work" aria-labelledby="work-title">
@@ -75,55 +83,58 @@
       </div>
       <div class="projects">
         <article>
-          <a class="project" href="https://fra1zzz.github.io/work/store/" target="_blank" rel="noopener">
-            <div class="preview store"><img width="1386" height="840" src="../assets/store.webp" srcset="../assets/store-660.webp 660w, ../assets/store.webp 1386w" sizes="(max-width: 700px) 76vw, min(38vw, 630px)" loading="lazy" alt=""></div>
+          <a class="project" href="../work/sova/?lang=ru">
+            <div class="preview sova"><img width="1440" height="900" src="../assets/sova.webp" srcset="../assets/sova-720.webp 720w, ../assets/sova.webp 1440w" sizes="(max-width: 700px) 90vw, min(44vw, 744px)" loading="lazy" alt=""></div>
             <div class="caption">
-              <h3>FRA1Z</h3>
-              <span class="type">Интернет-магазин</span>
-              <span class="launch-link">Открыть демо <svg aria-hidden="true" class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
+              <h3>SOVA</h3>
+              <span class="type">Бронирование домов</span>
+              <span class="launch-link">Открыть <svg aria-hidden="true" class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
             </div>
           </a>
-          <p>Отфильтруйте коллекцию, выберите размер и пройдите путь до оформления заказа.</p>
+          <p>Выберите даты и число гостей, добавьте баню и посмотрите, как меняется стоимость поездки.</p>
         </article>
         <article>
-          <a class="project" href="https://fra1zzz.github.io/work/dashboard/" target="_blank" rel="noopener">
-            <div class="preview dashboard"><img width="1386" height="840" src="../assets/dashboard.webp" srcset="../assets/dashboard-660.webp 660w, ../assets/dashboard.webp 1386w" sizes="(max-width: 700px) 76vw, min(38vw, 630px)" loading="lazy" alt=""></div>
+          <a class="project" href="../work/forma/?lang=ru">
+            <div class="preview forma"><img width="1440" height="900" src="../assets/forma.webp" srcset="../assets/forma-720.webp 720w, ../assets/forma.webp 1440w" sizes="(max-width: 700px) 90vw, min(44vw, 744px)" loading="lazy" alt=""></div>
             <div class="caption">
-              <h3>Pulse</h3>
-              <span class="type">Панель аналитики</span>
-              <span class="launch-link">Открыть демо <svg aria-hidden="true" class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
+              <h3>FORMA</h3>
+              <span class="type">Магазин наушников</span>
+              <span class="launch-link">Открыть <svg aria-hidden="true" class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
             </div>
           </a>
-          <p>Сравните выручку за разные периоды, отфильтруйте заказы и включите тёмную тему.</p>
+          <p>Подберите цвет наушников и аксессуары, измените комплект в корзине и оформите пробный заказ.</p>
         </article>
         <article>
-          <a class="project" href="https://fra1zzz.github.io/work/bistro/" target="_blank" rel="noopener">
-            <div class="preview bistro"><img width="1386" height="840" src="../assets/bistro.webp" srcset="../assets/bistro-660.webp 660w, ../assets/bistro.webp 1386w" sizes="(max-width: 700px) 76vw, min(38vw, 630px)" loading="lazy" alt=""></div>
+          <a class="project" href="../work/tempo/?lang=ru">
+            <div class="preview tempo"><img width="1440" height="900" src="../assets/tempo.webp" srcset="../assets/tempo-720.webp 720w, ../assets/tempo.webp 1440w" sizes="(max-width: 700px) 90vw, min(44vw, 744px)" loading="lazy" alt=""></div>
             <div class="caption">
-              <h3>Ember &amp; Salt</h3>
-              <span class="type">Ресторан и бронирование</span>
-              <span class="launch-link">Открыть демо <svg aria-hidden="true" class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
+              <h3>Tempo</h3>
+              <span class="type">Управление проектами</span>
+              <span class="launch-link">Открыть <svg aria-hidden="true" class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
             </div>
           </a>
-          <p>Изучите меню, выберите свободное время и получите подтверждение брони.</p>
+          <p>Создайте задачу, назначьте исполнителя и перенесите её в соседний столбец. Изменения сохранятся в браузере.</p>
         </article>
         <article>
-          <a class="project" href="https://fra1zzz.github.io/work/launch/" target="_blank" rel="noopener">
-            <div class="preview launch"><img width="1386" height="840" src="../assets/launch.webp" srcset="../assets/launch-660.webp 660w, ../assets/launch.webp 1386w" sizes="(max-width: 700px) 76vw, min(38vw, 630px)" loading="lazy" alt=""></div>
+          <a class="project" href="../work/atelier/?lang=ru">
+            <div class="preview atelier"><img width="1440" height="900" src="../assets/atelier.webp" srcset="../assets/atelier-720.webp 720w, ../assets/atelier.webp 1440w" sizes="(max-width: 700px) 90vw, min(44vw, 744px)" loading="lazy" alt=""></div>
             <div class="caption">
-              <h3>Lumen</h3>
-              <span class="type">Лендинг AI-сервиса</span>
-              <span class="launch-link">Открыть демо <svg aria-hidden="true" class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
+              <h3>Site Studio</h3>
+              <span class="type">Конструктор сайтов</span>
+              <span class="launch-link">Открыть <svg aria-hidden="true" class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
             </div>
           </a>
-          <p>Задайте вопрос в чате поддержки и сравните тарифы на месяц и год.</p>
+          <p>Примерьте к своему бренду три варианта первого экрана. Проверьте вид на телефоне и скачайте HTML.</p>
         </article>
       </div>
-      <p class="demo-note">В демо используются тестовые данные. Заказы, оплата и бронирование имитируются.</p>
+      <p class="demo-note">Это интерактивные концепты. Бронь и заказы тестовые, деньги не списываются.</p>
     </section>
     <section class="wrap lab" id="lab" aria-labelledby="lab-title">
-      <h2 id="lab-title">Poster Lab</h2>
-      <div id="poster-lab"></div>
+      <div class="lab-intro">
+        <h2 id="lab-title">Примерьте дизайн</h2>
+        <p>Соберите первый экран для своего бизнеса. Скачайте макет в HTML или скопируйте описание, чтобы обсудить его со мной.</p>
+      </div>
+      <div id="site-studio"></div>
     </section>
     <section id="services" class="wrap services" aria-labelledby="services-title">
       <div>
@@ -137,12 +148,21 @@
         <details><summary>Веб-приложения и дашборды<svg aria-hidden="true" class="i i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h18M12 3v18"/></svg></summary><p>Собираю интерактивный прототип под конкретный рабочий процесс. Вы пробуете основные действия на тестовых данных. После этого согласуем экраны, роли пользователей и интеграции.</p></details>
       </div>
     </section>
-    <section id="archive" class="wrap archive" aria-labelledby="archive-title">
-      <div class="archive-heading">
-        <h2 id="archive-title">Архив FRA1Z</h2>
-        <p>У меня есть свой бренд одежды FRA1Z. Здесь собрал листы из восьми техпаков, которые я подготовил для пошива образцов.</p>
+    <section id="archive" class="archive" aria-labelledby="archive-title">
+      <div class="film">
+        <video playsinline muted loop preload="none" width="1280" height="720" poster="../assets/video/studio.webp" src="../assets/video/studio.mp4" aria-hidden="true"></video>
+        <div class="wrap film-front">
+          <h2 id="archive-title">Архив FRA1Z</h2>
+          <a class="film-link" href="#techpacks">Смотреть техпаки <svg aria-hidden="true" class="i i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18m-8-8 8 8 8-8"/></svg></a>
+          <button id="film-toggle" aria-label="Запустить видео"><svg aria-hidden="true" class="i i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path fill="currentColor" d="M7 5v14l12-7z"/></svg><svg aria-hidden="true" class="i i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-width="3" d="M8 5v14m8-14v14"/></svg></button>
+        </div>
       </div>
-      <div class="packs">
+      <div class="wrap" id="techpacks">
+        <div class="archive-heading">
+          <h2>Техпаки<sup>08</sup></h2>
+          <p>Я разрабатываю одежду для своего бренда FRA1Z. В техпаках для пошива образцов показываю конструкцию, мерки и обработку деталей.</p>
+        </div>
+        <div class="packs">
         <a href="../assets/tp/wingfold_02.webp" class="pack" data-pages="../assets/tp/wingfold_01.webp ../assets/tp/wingfold_02.webp ../assets/tp/wingfold_03.webp ../assets/tp/wingfold_04.webp ../assets/tp/wingfold_05.webp ../assets/tp/wingfold_06.webp ../assets/tp/wingfold_09.webp ../assets/tp/wingfold_10.webp ../assets/tp/wingfold_12.webp" aria-haspopup="dialog">
             <div><img src="../assets/tp/wingfold_02.webp" loading="lazy" alt=""><svg aria-hidden="true" class="i i-enlarge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></div>
             <h3>Брюки со складками-крыльями</h3><span>FZ-TRS-001-WF</span>
@@ -176,10 +196,7 @@
             <h3>Этикетка и логотип куртки</h3><span>FRA1Z-JKT-DETAIL-01</span>
           </a>
       </div>
-      <figure>
-        <video playsinline controls muted loop preload="none" width="1280" height="720" poster="../assets/video/studio.webp" src="../assets/video/studio.mp4" aria-label="Fashion is art"></video>
-        <figcaption>Fashion is art <span>Модный ролик с AI</span></figcaption>
-      </figure>
+      </div>
     </section>
   </main>
   <footer id="contact">

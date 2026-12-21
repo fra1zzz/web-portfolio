@@ -25,7 +25,7 @@ document.addEventListener('keydown',event => {
   }
 })
 function setLanguageLinks() {
-  const anchors = ['#work','#archive','#lab','#services','#contact']
+  const anchors = ['#work','#archive','#lab','#techpacks','#services','#contact']
   for (const link of document.querySelectorAll('.langs a')) {
     link.hash = anchors.includes(location.hash) ? location.hash : ''
   }
@@ -40,24 +40,7 @@ function choose(selector,apply) {
     apply(button.dataset)
   })
 }
-const piece = $('.showpiece')
-choose('[data-tone]',({tone}) => {piece.dataset.finish=tone})
 choose('[data-layout]',({layout}) => $('.projects').classList.toggle('list',layout==='list'))
-const hero = $('.hero')
-hero.addEventListener('pointermove',event => {
-  if (event.pointerType!=='mouse' || reduced.matches) return
-  const {left,top,width,height} = hero.getBoundingClientRect()
-  const x = (event.clientX - left) / width - .5
-  const y = (event.clientY - top) / height - .5
-  piece.style.setProperty('--x',x*18+'px')
-  piece.style.setProperty('--y',y*18+'px')
-  piece.style.setProperty('--r',x*8-y*3+'deg')
-})
-function resetPosition() {
-  for (const key of ['--x','--y','--r']) piece.style.removeProperty(key)
-}
-hero.addEventListener('pointerleave',resetPosition)
-reduced.addEventListener('change',resetPosition)
 
 let feedbackTimer
 $('#copy').addEventListener('click',async () => {
@@ -100,8 +83,11 @@ function showPage(index) {
   image.alt = `${$('#pack-title').textContent} · ${count}`
   image.src = pages[index]
   $('#counter').textContent = count
+  const active = document.activeElement
   $('#prev').disabled = index===0
   $('#next').disabled = index===pages.length-1
+  if (dialog.open && active === $('#next') && active.disabled) $('#prev').focus()
+  if (dialog.open && active === $('#prev') && active.disabled) $('#next').focus()
 }
 for (const pack of document.querySelectorAll('.pack')) {
   pack.addEventListener('click',event => {
@@ -141,16 +127,33 @@ sheet.addEventListener('touchend',event=>{
   start = null
 },{passive:true})
 
-// Start the muted clip on its first appearance only. Keep pause a user decision.
 const video = $('video')
-let started = false
-video.addEventListener('play',()=>{started=true})
+const toggle = $('#film-toggle')
+let paused = reduced.matches || navigator.connection?.saveData
+let inView = false
+function syncFilm(){
+  toggle.classList.toggle('playing',!video.paused)
+  toggle.setAttribute('aria-label',video.paused ? (ru?'Запустить видео':'Play background video') : (ru?'Остановить видео':'Pause background video'))
+}
+function runFilm(){
+  if (paused || !inView || document.hidden) video.pause()
+  else video.play().catch(syncFilm)
+}
+toggle.addEventListener('click',()=>{
+  paused=!video.paused
+  inView=true
+  runFilm()
+})
+video.addEventListener('play',syncFilm)
+video.addEventListener('pause',syncFilm)
+document.addEventListener('visibilitychange',runFilm)
+reduced.addEventListener('change',()=>{if(reduced.matches){paused=true;runFilm()}})
 if ('IntersectionObserver' in window) {
   new IntersectionObserver(([entry])=>{
-    if (!entry.isIntersecting) video.pause()
-    else if (!started && !reduced.matches && !navigator.connection?.saveData) {
-      started=true
-      video.play().catch(()=>{video.controls=true})
-    }
-  },{threshold:.28}).observe(video)
+    inView=entry.isIntersecting
+    runFilm()
+  },{rootMargin:'90px'}).observe(video)
+} else {
+  inView=true
+  runFilm()
 }

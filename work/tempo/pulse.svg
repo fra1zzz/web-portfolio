@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 290">
+  <title>Pulse • Sound studies</title>
+  <defs>
+    <filter id="paper">
+      <feTurbulence type="fractalNoise" baseFrequency=".67" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <path id="arc" d="M-225 0A225 85 0 0 1 225 0A225 85 0 0 1-225 0Z"/>
+    <g id="shell" fill="none" stroke="#181213" stroke-width="9">
+      <use href="#arc" transform="rotate(0)"/>
+      <use href="#arc" transform="rotate(6)"/>
+      <use href="#arc" transform="rotate(12)"/>
+      <use href="#arc" transform="rotate(18)"/>
+      <use href="#arc" transform="rotate(24)"/>
+      <use href="#arc" transform="rotate(30)"/>
+      <use href="#arc" transform="rotate(36)"/>
+      <use href="#arc" transform="rotate(42)"/>
+      <use href="#arc" transform="rotate(48)"/>
+      <use href="#arc" transform="rotate(54)"/>
+      <use href="#arc" transform="rotate(60)"/>
+      <use href="#arc" transform="rotate(66)"/>
+      <use href="#arc" transform="rotate(72)"/>
+      <use href="#arc" transform="rotate(78)"/>
+      <use href="#arc" transform="rotate(84)"/>
+      <use href="#arc" transform="rotate(90)"/>
+    </g>
+  </defs>
+  <rect width="640" height="290" fill="#ff5234"/>
+  <use href="#shell" transform="translate(545 140) scale(.83 .96) rotate(-82) skewX(-21)"/>
+  <g fill="#191313" font-family="Arial,sans-serif" font-weight="bold">
+    <text x="34" y="46" font-size="16" letter-spacing="2">SOUND STUDIES</text>
+    <text transform="translate(23 196) scale(.84 1)" font-size="151" letter-spacing="-13">Pulse</text>
+    <text x="308" y="108" font-size="26">®</text>
+    <text x="35" y="259" font-size="17">VOL. 04</text><text x="165" y="259" font-size="17">STEREO</text>
+    <path d="M117 245a7 7 0 1 0 .1 0M137 245a7 7 0 1 0 .1 0"/>
+  </g>
+  <rect width="640" height="290" filter="url(#paper)" opacity=".21" style="mix-blend-mode:multiply"/>
+</svg>

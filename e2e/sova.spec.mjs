@@ -1,0 +1,64 @@
+import { expect, test } from '@playwright/test';
+
+test('SOVA: plan, price, save, edit, discard and cancel', async ({ page }) => {
+  await page.goto('/work/sova/');
+  const dialog = page.getByRole('dialog');
+  const action = name => dialog.getByRole('button', { name, exact: true });
+  await expect(page.getByRole('link', { name: 'Portfolio' })).toHaveAttribute('href', '../../#work');
+  await page.locator('#arrival').click();
+  await action('Next month').click();
+  await dialog.locator('[data-day]').filter({ hasText: /^10$/ }).click();
+  await expect(action('Apply dates')).toBeDisabled();
+  await dialog.locator('[data-day]').filter({ hasText: /^13$/ }).click();
+  await action('Apply dates').click();
+  await expect(page.locator('#arrival')).toContainText('10');
+  await expect(page.locator('#departure')).toContainText('13');
+  await page.getByRole('button', { name: 'Plan your stay' }).click();
+  await expect(dialog.locator('#price')).toContainText('54,000');
+  await action('Add guest').click();
+  await action('Add guest').click();
+  await expect(action('Add guest')).toBeDisabled();
+  await dialog.getByLabel(/Breakfast/).check();
+  await dialog.getByLabel(/Private sauna/).check();
+  // (18,000 + 2 extra guests × 2,000 + 4 breakfasts × 900) × 3 nights + sauna
+  await expect(dialog.locator('#price')).toContainText('81,800');
+  await action('Save preview').click();
+  await expect(dialog).toContainText('No reservation or payment');
+  await action('Edit stay').click();
+  await action('Remove guest').click();
+  await action('Close').click();
+  await page.getByRole('button', { name: 'View stay' }).click();
+  await expect(dialog).toContainText('81,800');
+  await action('Edit stay').click();
+  await dialog.getByLabel(/Private sauna/).uncheck();
+  await action('Save changes').click();
+  await expect(dialog.locator('#price')).toContainText('76,800');
+  await action('Close').click();
+  await page.reload();
+  await page.getByRole('button', { name: 'View stay' }).click();
+  await action('Cancel stay').click();
+  await action('Keep stay').click();
+  await action('Cancel stay').click();
+  await action('Confirm cancellation').click();
+  await expect(dialog).not.toBeVisible();
+  await expect(page.getByRole('button', { name: 'Plan your stay' })).toBeVisible();
+});
+
+test('SOVA: gallery, guide, language and compact calendar', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/work/sova/');
+  await page.getByRole('button', { name: 'Previous photo' }).click();
+  await expect(page.locator('.panorama img.current')).toHaveAttribute('src', 'sauna.webp');
+  await page.getByRole('button', { name: 'Next photo' }).click();
+  await expect(page.locator('.panorama img.current')).toHaveAttribute('src', 'cabin.webp');
+  await page.getByRole('button', { name: 'Stay guide' }).click();
+  await expect(page.getByRole('dialog')).toContainText('15:00');
+  await page.keyboard.press('Escape');
+  await page.locator('#language').click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
+  await expect(page.getByRole('link', { name: 'Портфолио' })).toHaveAttribute('href', '../../ru/#work');
+  await page.locator('#departure').click();
+  await expect(page.getByRole('dialog')).toContainText('Выезд');
+  await expect(page.locator('html')).toHaveJSProperty('scrollWidth', 320);
+  expect(await page.getByRole('dialog').evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+});

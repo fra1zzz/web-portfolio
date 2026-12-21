@@ -2,7 +2,16 @@
 
 [English](https://fra1zzz.github.io/web-portfolio/) · [Русский](https://fra1zzz.github.io/web-portfolio/ru/)
 
-Web design, development and selected fashion work. Four live demos open in separate tabs. Poster Lab creates a 1080 × 1350 PNG locally in the browser. The tech pack viewer supports swipe, arrow keys and zoom.
+Web design, development and selected fashion work. Rotate the procedural 3D sculptures with a pointer, touch or the arrow keys. Press Home to reset the view. A muted film introduces the FRA1Z archive. The tech pack viewer supports swipe, arrow keys and zoom.
+
+## Interactive projects
+
+- [SOVA](work/sova/) — explore a cabin, plan a stay and manage a simulated reservation.
+- [FORMA](work/forma/) — configure headphones, test stereo sound and try checkout.
+- [Tempo](work/tempo/) — manage a local project board with drag and drop and filters.
+- [Site Studio](work/atelier/) — design a homepage hero, preview it at two widths and export standalone HTML.
+
+These are independent portfolio concepts. They do not process real orders, bookings or payments. Site Studio processes custom images locally. Add `?lang=ru` to any project URL for Russian.
 
 ## Development
 

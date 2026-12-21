@@ -18,8 +18,11 @@ for (const [lang, file] of [['en','index.html'],['ru','ru/index.html']]) {
     for (const id of ['work','services','archive','lab','contact']) {
       assert.ok(html.includes('id="' + id + '"'))
     }
-    for (const demo of ['store','dashboard','bistro','launch']) {
-      assert.ok(html.includes('href="https://fra1zzz.github.io/work/' + demo + '/"'))
+    assert.doesNotMatch(html, /fra1zzz\.github\.io\/work\/|poster.lab|<video[^>]*\bcontrols\b/i)
+    assert.match(html, /<canvas id="sculpture"/)
+    for (const demo of ['sova','forma','tempo','atelier']) {
+      assert.ok(html.includes('href="'+(lang==='ru'?'../':'./')+'work/'+demo+'/'+(lang==='ru'?'?lang=ru':'')+'"'))
+      assert.ok(existsSync('work/'+demo+'/index.html'))
     }
     assert.match(html, /mailto:iifraiziid@gmail\.com/)
     assert.match(html, /https:\/\/t\.me\/fra1zw/)

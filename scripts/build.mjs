@@ -3,18 +3,18 @@ import {writeFileSync} from 'node:fs'
 const home = 'https://fra1zzz.github.io/web-portfolio/'
 const email = 'iifraiziid@gmail.com'
 const examples = [
-  ['store','FRA1Z','Online store','Интернет-магазин',
-    'Filter the collection, choose a size and take a piece through checkout.',
-    'Отфильтруйте коллекцию, выберите размер и пройдите путь до оформления заказа.'],
-  ['dashboard','Pulse','Analytics dashboard','Панель аналитики',
-    'Compare revenue over time, filter orders and switch to dark mode.',
-    'Сравните выручку за разные периоды, отфильтруйте заказы и включите тёмную тему.'],
-  ['bistro','Ember &amp; Salt','Restaurant &amp; booking','Ресторан и бронирование',
-    'Explore the menu, pick a time and see your reservation ticket.',
-    'Изучите меню, выберите свободное время и получите подтверждение брони.'],
-  ['launch','Lumen','AI product landing page','Лендинг AI-сервиса',
-    'Try the support chat and compare monthly and annual plans.',
-    'Задайте вопрос в чате поддержки и сравните тарифы на месяц и год.']
+  ['sova','SOVA','Cabin reservations','Бронирование домов',
+    'Pick dates and guests, add a sauna session and check the total before booking.',
+    'Выберите даты и число гостей, добавьте баню и посмотрите, как меняется стоимость поездки.'],
+  ['forma','FORMA','Audio store','Магазин наушников',
+    'Choose a finish, build a headphone bundle and try the full checkout flow.',
+    'Подберите цвет наушников и аксессуары, измените комплект в корзине и оформите пробный заказ.'],
+  ['tempo','Tempo','Project workspace','Управление проектами',
+    'Add a design task, assign a teammate and drag it across the board. The changes stay in your browser.',
+    'Создайте задачу, назначьте исполнителя и перенесите её в соседний столбец. Изменения сохранятся в браузере.'],
+  ['atelier','Site Studio','Design tool','Конструктор сайтов',
+    'Try different layouts for your brand. Preview your first screen on mobile and download the HTML.',
+    'Примерьте к своему бренду три варианта первого экрана. Проверьте вид на телефоне и скачайте HTML.']
 ]
 
 const packs = [
@@ -51,6 +51,9 @@ const icons = {
   enlarge:'<path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/>',
   copy:'<rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 16q-1-1-1-3V6q0-3 3-3h7q2 0 3 1"/>',
   star:'<path stroke="none" fill="currentColor" d="M12 0C13.6 9.5 14.5 10.4 24 12 14.5 13.6 13.6 14.5 12 24 10.4 14.5 9.5 13.6 0 12 9.5 10.4 10.4 9.5 12 0Z"/>',
+  spin:'<path d="M7 5C2 5 1 11 2.5 15M2.5 15L2 10M2.5 15L7 13M17 19c5 0 6-6 4.5-10M21.5 9l.5 5m-.5-5L17 11"/>',
+  pause:'<path stroke-width="3" d="M8 5v14m8-14v14"/>',
+  play:'<path fill="currentColor" d="M7 5v14l12-7z"/>',
   menu:'<path d="M2 8h20M2 16h20"/>'
 }
 const icon = name => `<svg aria-hidden="true" class="i i-${name}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">${icons[name]}</svg>`
@@ -63,10 +66,10 @@ for (const lang of ['en','ru']) {
   const a = base + 'assets/'
   const title = t('Danila Dometov — Web Designer & Developer | FRA1Z', 'Данила Дометов — дизайн и разработка сайтов | FRA1Z')
   const description = t(
-    'I design and build websites, online stores and web apps. Try four interactive demos, create a poster and explore my fashion work for FRA1Z.',
-    'Данила Дометов, веб-дизайнер и разработчик. Делаю сайты, интернет-магазины и веб-приложения. Четыре интерактивных примера, редактор постеров и техпаки FRA1Z.')
+    'I design and build websites, online stores and web apps. Try a booking site, an audio store, a project board and a live website designer.',
+    'Данила Дометов, веб-дизайнер и разработчик. Делаю сайты, интернет-магазины и веб-приложения. Четыре интерактивных примера, конструктор сайтов и техпаки FRA1Z.')
   const name = t('Danila Dometov', 'Данила Дометов')
-  const nav = [['work',t('Work','Проекты')],['lab','Poster Lab'],['services',t('Services','Услуги')],['archive',t('Archive','Архив')]]
+  const nav = [['work',t('Work','Проекты')],['lab',t('Site Studio','Конструктор')],['services',t('Services','Услуги')],['archive',t('Archive','Архив')]]
   const logo = `<a class="wordmark" href="#top" aria-label="FRA1Z — ${t('Back to top','В начало')}">fra1z${icon('star')}</a>`
   const html = `<!doctype html>
 <html lang="${lang}">
@@ -93,13 +96,14 @@ for (const lang of ['en','ru']) {
   <link rel="icon" href="${a}mark.svg" type="image/svg+xml">
   <link rel="preload" href="${a}fonts/manrope-${t('latin','cyrillic')}.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${a}style.css">
-  <link rel="stylesheet" href="${a}poster.css">
+  <link rel="stylesheet" href="${a}studio.css">
   <script type="application/ld+json">${JSON.stringify({
     '@context':'https://schema.org','@type':'ProfilePage', url:home+path, name:title, inLanguage:lang,
     mainEntity:{'@type':'Person',name,alternateName:'fra1z',url:home,jobTitle:t('Web designer and developer','Веб-дизайнер и разработчик'),sameAs:['https://t.me/fra1zw']}
   })}</script>
   <script type="module" src="${a}main.js"></script>
-  <script type="module" src="${a}poster.js"></script>
+  <script type="module" src="${a}sculpture.js"></script>
+  <script type="module" src="${a}studio.js"></script>
 </head>
 <body id="top">
   <a class="skip" href="#work">${t('Skip to work','К проектам')}</a>
@@ -127,12 +131,19 @@ for (const lang of ['en','ru']) {
         </div>
       </div>
       <div class="showpiece" data-finish="silver">
-        <div class="metal">
-          <img width="1254" height="1254" src="${a}chrome.webp" srcset="${a}chrome-660.webp 660w, ${a}chrome.webp 1254w" sizes="(max-width: 700px) min(81vw, 360px), min(42vw, 704px)" fetchpriority="high" alt="">
-        </div>
-        <div class="swatches" role="group" aria-label="${t('Sculpture finish','Материал скульптуры')}">
+        <canvas id="sculpture" width="640" height="600" tabindex="0" role="img" aria-label="${t('3D sculpture. Drag or use arrow keys to rotate. Home resets the view.','3D-скульптура. Вращайте мышью, пальцем или стрелками. Home сбрасывает вид.')}"></canvas>
+        <div class="model-tools">
+          <div class="model-select">
+            <button data-model="-1" aria-label="${t('Previous shape','Предыдущая форма')}">${icon('right')}</button>
+            <output>${t('Thorn','Шип')}</output>
+            <button data-model="1" aria-label="${t('Next shape','Следующая форма')}">${icon('right')}</button>
+          </div>
+          <button data-reset title="${t('Reset rotation','Сбросить поворот')}" aria-label="${t('Reset rotation','Сбросить поворот')}">${icon('spin')}</button>
+          <div class="swatches" role="group" aria-label="${t('Sculpture finish','Материал скульптуры')}">
           ${[['silver',t('Chrome','Хром')],['blue',t('Cobalt','Кобальт')],['rose',t('Rose gold','Розовое золото')]].map(([key,label])=>`<button data-tone="${key}" title="${label}" aria-label="${label}" aria-pressed="${key==='silver'}"></button>`).join('')}
+          </div>
         </div>
+        <span class="drag-hint">${t('Drag to rotate','Вращайте в 3D')}</span>
       </div>
     </section>
     <section class="wrap work" id="work" aria-labelledby="work-title">
@@ -145,22 +156,25 @@ for (const lang of ['en','ru']) {
       </div>
       <div class="projects">
         ${examples.map(([key,title,enType,ruType,enText,ruText])=>`<article>
-          <a class="project" href="https://fra1zzz.github.io/work/${key}/" target="_blank" rel="noopener">
-            <div class="preview ${key}"><img width="1386" height="840" src="${a}${key}.webp" srcset="${a}${key}-660.webp 660w, ${a}${key}.webp 1386w" sizes="(max-width: 700px) 76vw, min(38vw, 630px)" loading="lazy" alt=""></div>
+          <a class="project" href="${base}work/${key}/${ru?'?lang=ru':''}">
+            <div class="preview ${key}"><img width="1440" height="900" src="${a}${key}.webp" srcset="${a}${key}-720.webp 720w, ${a}${key}.webp 1440w" sizes="(max-width: 700px) 90vw, min(44vw, 744px)" loading="lazy" alt=""></div>
             <div class="caption">
               <h3>${title}</h3>
               <span class="type">${t(enType,ruType)}</span>
-              <span class="launch-link">${t('Live demo','Открыть демо')} ${icon('arrow')}</span>
+              <span class="launch-link">${t('Explore','Открыть')} ${icon('arrow')}</span>
             </div>
           </a>
           <p>${t(enText,ruText)}</p>
         </article>`).join('\n        ')}
       </div>
-      <p class="demo-note">${t('These demos use sample data. Orders, payments and bookings are simulated.','В демо используются тестовые данные. Заказы, оплата и бронирование имитируются.')}</p>
+      <p class="demo-note">${t('These are working concepts. Bookings and orders are simulated.','Это интерактивные концепты. Бронь и заказы тестовые, деньги не списываются.')}</p>
     </section>
     <section class="wrap lab" id="lab" aria-labelledby="lab-title">
-      <h2 id="lab-title">Poster Lab</h2>
-      <div id="poster-lab"></div>
+      <div class="lab-intro">
+        <h2 id="lab-title">${t('Try your own brand','Примерьте дизайн')}</h2>
+        <p>${t('Choose a layout and see how your homepage could look. Download the first screen or copy a design brief to send me.','Соберите первый экран для своего бизнеса. Скачайте макет в HTML или скопируйте описание, чтобы обсудить его со мной.')}</p>
+      </div>
+      <div id="site-studio"></div>
     </section>
     <section id="services" class="wrap services" aria-labelledby="services-title">
       <div>
@@ -172,13 +186,21 @@ for (const lang of ['en','ru']) {
         ${services.map(([en,ru,enText,ruText])=>`<details><summary>${t(en,ru)}${icon('plus')}</summary><p>${t(enText,ruText)}</p></details>`).join('\n        ')}
       </div>
     </section>
-    <section id="archive" class="wrap archive" aria-labelledby="archive-title">
-      <div class="archive-heading">
-        <h2 id="archive-title">${t('FRA1Z archive','Архив FRA1Z')}</h2>
-        <p>${t('I also design clothing for my label, FRA1Z. Here are selected pages from eight tech packs I made for sampling.',
-          'У меня есть свой бренд одежды FRA1Z. Здесь собрал листы из восьми техпаков, которые я подготовил для пошива образцов.')}</p>
+    <section id="archive" class="archive" aria-labelledby="archive-title">
+      <div class="film">
+        <video playsinline muted loop preload="none" width="1280" height="720" poster="${a}video/studio.webp" src="${a}video/studio.mp4" aria-hidden="true"></video>
+        <div class="wrap film-front">
+          <h2 id="archive-title">${t('FRA1Z archive','Архив FRA1Z')}</h2>
+          <a class="film-link" href="#techpacks">${t('Explore tech packs','Смотреть техпаки')} ${icon('down')}</a>
+          <button id="film-toggle" aria-label="${t('Play background video','Запустить видео')}">${icon('play')}${icon('pause')}</button>
+        </div>
       </div>
-      <div class="packs">
+      <div class="wrap" id="techpacks">
+        <div class="archive-heading">
+          <h2>${t('Tech packs','Техпаки')}<sup>08</sup></h2>
+          <p>${t('I design clothing for my label, FRA1Z. Explore the construction, measurements and finishes in my sample specifications.', 'Я разрабатываю одежду для своего бренда FRA1Z. В техпаках для пошива образцов показываю конструкцию, мерки и обработку деталей.')}</p>
+        </div>
+        <div class="packs">
         ${packs.map(([id,pages,cover,en,ru,code])=>{
           const file = n=>`${a}tp/${id}_${String(n).padStart(2,'0')}.webp`
           return `<a href="${file(cover)}" class="pack" data-pages="${pages.map(file).join(' ')}" aria-haspopup="dialog">
@@ -187,10 +209,7 @@ for (const lang of ['en','ru']) {
           </a>`
         }).join('\n        ')}
       </div>
-      <figure>
-        <video playsinline controls muted loop preload="none" width="1280" height="720" poster="${a}video/studio.webp" src="${a}video/studio.mp4" aria-label="Fashion is art"></video>
-        <figcaption>Fashion is art <span>${t('AI fashion film','Модный ролик с AI')}</span></figcaption>
-      </figure>
+      </div>
     </section>
   </main>
   <footer id="contact">

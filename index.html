@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Danila Dometov — Web Designer &amp; Developer | FRA1Z</title>
-  <meta name="description" content="I design and build websites, online stores and web apps. Try four interactive demos, create a poster and explore my fashion work for FRA1Z.">
+  <meta name="description" content="I design and build websites, online stores and web apps. Try a booking site, an audio store, a project board and a live website designer.">
   <meta name="theme-color" content="#f7f8fa">
   <link rel="canonical" href="https://fra1zzz.github.io/web-portfolio/">
   <link rel="alternate" hreflang="en" href="https://fra1zzz.github.io/web-portfolio/">
@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://fra1zzz.github.io/web-portfolio/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Danila Dometov — Web Designer &amp; Developer | FRA1Z">
-  <meta property="og:description" content="I design and build websites, online stores and web apps. Try four interactive demos, create a poster and explore my fashion work for FRA1Z.">
+  <meta property="og:description" content="I design and build websites, online stores and web apps. Try a booking site, an audio store, a project board and a live website designer.">
   <meta property="og:locale" content="en_US">
   <meta property="og:image" content="https://fra1zzz.github.io/web-portfolio/assets/share.jpg">
   <meta property="og:image:width" content="1200">
@@ -23,10 +23,11 @@
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./assets/style.css">
-  <link rel="stylesheet" href="./assets/poster.css">
+  <link rel="stylesheet" href="./assets/studio.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://fra1zzz.github.io/web-portfolio/","name":"Danila Dometov — Web Designer & Developer | FRA1Z","inLanguage":"en","mainEntity":{"@type":"Person","name":"Danila Dometov","alternateName":"fra1z","url":"https://fra1zzz.github.io/web-portfolio/","jobTitle":"Web designer and developer","sameAs":["https://t.me/fra1zw"]}}</script>
   <script type="module" src="./assets/main.js"></script>
-  <script type="module" src="./assets/poster.js"></script>
+  <script type="module" src="./assets/sculpture.js"></script>
+  <script type="module" src="./assets/studio.js"></script>
 </head>
 <body id="top">
   <a class="skip" href="#work">Skip to work</a>
@@ -34,7 +35,7 @@
     <a class="wordmark" href="#top" aria-label="FRA1Z — Back to top">fra1z<svg aria-hidden="true" class="i i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke="none" fill="currentColor" d="M12 0C13.6 9.5 14.5 10.4 24 12 14.5 13.6 13.6 14.5 12 24 10.4 14.5 9.5 13.6 0 12 9.5 10.4 10.4 9.5 12 0Z"/></svg></a>
     <nav id="nav" aria-label="Main navigation">
       <a href="#work">Work</a>
-      <a href="#lab">Poster Lab</a>
+      <a href="#lab">Site Studio</a>
       <a href="#services">Services</a>
       <a href="#archive">Archive</a>
     </nav>
@@ -57,12 +58,19 @@
         </div>
       </div>
       <div class="showpiece" data-finish="silver">
-        <div class="metal">
-          <img width="1254" height="1254" src="./assets/chrome.webp" srcset="./assets/chrome-660.webp 660w, ./assets/chrome.webp 1254w" sizes="(max-width: 700px) min(81vw, 360px), min(42vw, 704px)" fetchpriority="high" alt="">
-        </div>
-        <div class="swatches" role="group" aria-label="Sculpture finish">
+        <canvas id="sculpture" width="640" height="600" tabindex="0" role="img" aria-label="3D sculpture. Drag or use arrow keys to rotate. Home resets the view."></canvas>
+        <div class="model-tools">
+          <div class="model-select">
+            <button data-model="-1" aria-label="Previous shape"><svg aria-hidden="true" class="i i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button>
+            <output>Thorn</output>
+            <button data-model="1" aria-label="Next shape"><svg aria-hidden="true" class="i i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button>
+          </div>
+          <button data-reset title="Reset rotation" aria-label="Reset rotation"><svg aria-hidden="true" class="i i-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 5C2 5 1 11 2.5 15M2.5 15L2 10M2.5 15L7 13M17 19c5 0 6-6 4.5-10M21.5 9l.5 5m-.5-5L17 11"/></svg></button>
+          <div class="swatches" role="group" aria-label="Sculpture finish">
           <button data-tone="silver" title="Chrome" aria-label="Chrome" aria-pressed="true"></button><button data-tone="blue" title="Cobalt" aria-label="Cobalt" aria-pressed="false"></button><button data-tone="rose" title="Rose gold" aria-label="Rose gold" aria-pressed="false"></button>
+          </div>
         </div>
+        <span class="drag-hint">Drag to rotate</span>
       </div>
     </section>
     <section class="wrap work" id="work" aria-labelledby="work-title">
@@ -75,55 +83,58 @@
       </div>
       <div class="projects">
         <article>
-          <a class="project" href="https://fra1zzz.github.io/work/store/" target="_blank" rel="noopener">
-            <div class="preview store"><img width="1386" height="840" src="./assets/store.webp" srcset="./assets/store-660.webp 660w, ./assets/store.webp 1386w" sizes="(max-width: 700px) 76vw, min(38vw, 630px)" loading="lazy" alt=""></div>
+          <a class="project" href="./work/sova/">
+            <div class="preview sova"><img width="1440" height="900" src="./assets/sova.webp" srcset="./assets/sova-720.webp 720w, ./assets/sova.webp 1440w" sizes="(max-width: 700px) 90vw, min(44vw, 744px)" loading="lazy" alt=""></div>
             <div class="caption">
-              <h3>FRA1Z</h3>
-              <span class="type">Online store</span>
-              <span class="launch-link">Live demo <svg aria-hidden="true" class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
+              <h3>SOVA</h3>
+              <span class="type">Cabin reservations</span>
+              <span class="launch-link">Explore <svg aria-hidden="true" class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
             </div>
           </a>
-          <p>Filter the collection, choose a size and take a piece through checkout.</p>
+          <p>Pick dates and guests, add a sauna session and check the total before booking.</p>
         </article>
         <article>
-          <a class="project" href="https://fra1zzz.github.io/work/dashboard/" target="_blank" rel="noopener">
-            <div class="preview dashboard"><img width="1386" height="840" src="./assets/dashboard.webp" srcset="./assets/dashboard-660.webp 660w, ./assets/dashboard.webp 1386w" sizes="(max-width: 700px) 76vw, min(38vw, 630px)" loading="lazy" alt=""></div>
+          <a class="project" href="./work/forma/">
+            <div class="preview forma"><img width="1440" height="900" src="./assets/forma.webp" srcset="./assets/forma-720.webp 720w, ./assets/forma.webp 1440w" sizes="(max-width: 700px) 90vw, min(44vw, 744px)" loading="lazy" alt=""></div>
             <div class="caption">
-              <h3>Pulse</h3>
-              <span class="type">Analytics dashboard</span>
-              <span class="launch-link">Live demo <svg aria-hidden="true" class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
+              <h3>FORMA</h3>
+              <span class="type">Audio store</span>
+              <span class="launch-link">Explore <svg aria-hidden="true" class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
             </div>
           </a>
-          <p>Compare revenue over time, filter orders and switch to dark mode.</p>
+          <p>Choose a finish, build a headphone bundle and try the full checkout flow.</p>
         </article>
         <article>
-          <a class="project" href="https://fra1zzz.github.io/work/bistro/" target="_blank" rel="noopener">
-            <div class="preview bistro"><img width="1386" height="840" src="./assets/bistro.webp" srcset="./assets/bistro-660.webp 660w, ./assets/bistro.webp 1386w" sizes="(max-width: 700px) 76vw, min(38vw, 630px)" loading="lazy" alt=""></div>
+          <a class="project" href="./work/tempo/">
+            <div class="preview tempo"><img width="1440" height="900" src="./assets/tempo.webp" srcset="./assets/tempo-720.webp 720w, ./assets/tempo.webp 1440w" sizes="(max-width: 700px) 90vw, min(44vw, 744px)" loading="lazy" alt=""></div>
             <div class="caption">
-              <h3>Ember &amp; Salt</h3>
-              <span class="type">Restaurant &amp; booking</span>
-              <span class="launch-link">Live demo <svg aria-hidden="true" class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
+              <h3>Tempo</h3>
+              <span class="type">Project workspace</span>
+              <span class="launch-link">Explore <svg aria-hidden="true" class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
             </div>
           </a>
-          <p>Explore the menu, pick a time and see your reservation ticket.</p>
+          <p>Add a design task, assign a teammate and drag it across the board. The changes stay in your browser.</p>
         </article>
         <article>
-          <a class="project" href="https://fra1zzz.github.io/work/launch/" target="_blank" rel="noopener">
-            <div class="preview launch"><img width="1386" height="840" src="./assets/launch.webp" srcset="./assets/launch-660.webp 660w, ./assets/launch.webp 1386w" sizes="(max-width: 700px) 76vw, min(38vw, 630px)" loading="lazy" alt=""></div>
+          <a class="project" href="./work/atelier/">
+            <div class="preview atelier"><img width="1440" height="900" src="./assets/atelier.webp" srcset="./assets/atelier-720.webp 720w, ./assets/atelier.webp 1440w" sizes="(max-width: 700px) 90vw, min(44vw, 744px)" loading="lazy" alt=""></div>
             <div class="caption">
-              <h3>Lumen</h3>
-              <span class="type">AI product landing page</span>
-              <span class="launch-link">Live demo <svg aria-hidden="true" class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
+              <h3>Site Studio</h3>
+              <span class="type">Design tool</span>
+              <span class="launch-link">Explore <svg aria-hidden="true" class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
             </div>
           </a>
-          <p>Try the support chat and compare monthly and annual plans.</p>
+          <p>Try different layouts for your brand. Preview your first screen on mobile and download the HTML.</p>
         </article>
       </div>
-      <p class="demo-note">These demos use sample data. Orders, payments and bookings are simulated.</p>
+      <p class="demo-note">These are working concepts. Bookings and orders are simulated.</p>
     </section>
     <section class="wrap lab" id="lab" aria-labelledby="lab-title">
-      <h2 id="lab-title">Poster Lab</h2>
-      <div id="poster-lab"></div>
+      <div class="lab-intro">
+        <h2 id="lab-title">Try your own brand</h2>
+        <p>Choose a layout and see how your homepage could look. Download the first screen or copy a design brief to send me.</p>
+      </div>
+      <div id="site-studio"></div>
     </section>
     <section id="services" class="wrap services" aria-labelledby="services-title">
       <div>
@@ -137,12 +148,21 @@
         <details><summary>Web apps &amp; dashboards<svg aria-hidden="true" class="i i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h18M12 3v18"/></svg></summary><p>I turn a workflow into an interactive prototype. You can try the key actions with sample data before we settle the screens, user roles and integrations.</p></details>
       </div>
     </section>
-    <section id="archive" class="wrap archive" aria-labelledby="archive-title">
-      <div class="archive-heading">
-        <h2 id="archive-title">FRA1Z archive</h2>
-        <p>I also design clothing for my label, FRA1Z. Here are selected pages from eight tech packs I made for sampling.</p>
+    <section id="archive" class="archive" aria-labelledby="archive-title">
+      <div class="film">
+        <video playsinline muted loop preload="none" width="1280" height="720" poster="./assets/video/studio.webp" src="./assets/video/studio.mp4" aria-hidden="true"></video>
+        <div class="wrap film-front">
+          <h2 id="archive-title">FRA1Z archive</h2>
+          <a class="film-link" href="#techpacks">Explore tech packs <svg aria-hidden="true" class="i i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18m-8-8 8 8 8-8"/></svg></a>
+          <button id="film-toggle" aria-label="Play background video"><svg aria-hidden="true" class="i i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path fill="currentColor" d="M7 5v14l12-7z"/></svg><svg aria-hidden="true" class="i i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-width="3" d="M8 5v14m8-14v14"/></svg></button>
+        </div>
       </div>
-      <div class="packs">
+      <div class="wrap" id="techpacks">
+        <div class="archive-heading">
+          <h2>Tech packs<sup>08</sup></h2>
+          <p>I design clothing for my label, FRA1Z. Explore the construction, measurements and finishes in my sample specifications.</p>
+        </div>
+        <div class="packs">
         <a href="./assets/tp/wingfold_02.webp" class="pack" data-pages="./assets/tp/wingfold_01.webp ./assets/tp/wingfold_02.webp ./assets/tp/wingfold_03.webp ./assets/tp/wingfold_04.webp ./assets/tp/wingfold_05.webp ./assets/tp/wingfold_06.webp ./assets/tp/wingfold_09.webp ./assets/tp/wingfold_10.webp ./assets/tp/wingfold_12.webp" aria-haspopup="dialog">
             <div><img src="./assets/tp/wingfold_02.webp" loading="lazy" alt=""><svg aria-hidden="true" class="i i-enlarge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></div>
             <h3>Wing-fold trousers</h3><span>FZ-TRS-001-WF</span>
@@ -176,10 +196,7 @@
             <h3>Jacket label &amp; logo</h3><span>FRA1Z-JKT-DETAIL-01</span>
           </a>
       </div>
-      <figure>
-        <video playsinline controls muted loop preload="none" width="1280" height="720" poster="./assets/video/studio.webp" src="./assets/video/studio.mp4" aria-label="Fashion is art"></video>
-        <figcaption>Fashion is art <span>AI fashion film</span></figcaption>
-      </figure>
+      </div>
     </section>
   </main>
   <footer id="contact">
