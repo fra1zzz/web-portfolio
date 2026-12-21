@@ -8,16 +8,11 @@ for (const path of ['/', '/ru/']) {
     page.on('requestfailed', req => {if (!['media','image'].includes(req.resourceType())) blocked.push(req.url())})
     await page.emulateMedia({reducedMotion:'reduce'})
     await page.goto(path)
-    await page.locator('[data-tone=blue]').click()
-    await expect(page.locator('.showpiece')).toHaveAttribute('data-finish','blue')
-    await page.locator('.hero .see-work').click()
-    await expect(page).toHaveURL(/#work$/)
-    await page.locator('[data-layout=list]').click()
-    await expect(page.locator('.projects.list .project')).toHaveCount(4)
+    await page.locator('.reel-top a').click()
+    await expect(page).toHaveURL(/#index$/)
     for (const [i, id] of ['sova','forma','tempo','prism'].entries()) {
       await expect(page.locator('.project').nth(i)).toHaveAttribute('href',(path==='/'?'./':'../')+'work/'+id+'/'+(path==='/'?'':'?lang=ru'))
     }
-    await page.locator('[data-layout=grid]').click()
     await expect(page.locator('.offers p')).toHaveCount(3)
     for (const item of await page.locator('.offers p').all()) await expect(item).toBeVisible()
     await expect(page.locator('#film-toggle,[data-reset]')).toHaveCount(0)
@@ -35,7 +30,7 @@ for (const path of ['/', '/ru/']) {
     await page.locator('#archive').scrollIntoViewIfNeeded()
     await expect(page.locator('video')).toHaveJSProperty('controls',false)
     await expect(page.locator('video')).toHaveJSProperty('paused',true)
-    await page.locator('.talk').click()
+    await page.locator('#nav a[href="#contact"]').click()
     await expect(page.locator('footer .email')).toBeInViewport()
     const chat=page.locator('.contact-actions .chat')
     await expect(chat).toHaveAttribute('href','https://t.me/fra1zsesign')
@@ -60,53 +55,17 @@ test('reader keeps keyboard navigation on the first and last sheet', async ({pag
   await expect(page.locator('#counter')).toHaveText('2 / 2')
 })
 
-test('3D mesh, drag rotation, materials, reset and shape selection', async ({page}) => {
-  await page.emulateMedia({reducedMotion:'no-preference'})
-  await page.setViewportSize({width:900,height:800})
-  await page.goto('/')
-  const canvas=page.locator('#sculpture')
-  await expect(canvas).toHaveAttribute('data-renderer',/webgl|software/)
-  // Compare rendered pixels independently of the browser's keyboard focus ring.
-  const pixels=()=>canvas.evaluate(el=>el.toDataURL())
-  const before=await pixels()
-  const b=await canvas.boundingBox()
-  await page.mouse.move(b.x+b.width*.4,b.y+b.height*.5)
-  await page.mouse.move(b.x+b.width*.6,b.y+b.height*.4,{steps:6})
-  await page.waitForTimeout(200)
-  expect((await pixels())===before).toBe(true)
-  await page.mouse.down()
-  await page.mouse.move(b.x+b.width*.7,b.y+b.height*.3,{steps:5})
-  await page.mouse.up()
-  await expect.poll(async()=> (await pixels())===before).toBe(false)
-  await page.waitForTimeout(250)
-  const still=await pixels()
-  await page.mouse.move(b.x+b.width*.3,b.y+b.height*.7,{steps:7})
-  expect((await pixels())===still).toBe(true)
-  await canvas.press('Home')
-  await expect.poll(async()=> (await pixels())===before).toBe(true)
-  await page.locator('[data-tone=rose]').click()
-  await expect.poll(async()=> (await pixels())===before).toBe(false)
-  await page.locator('[data-model="1"]').click()
-  await expect(page.locator('.hud output')).toHaveText('Wave')
-  await canvas.press('ArrowDown')
-  await page.locator('[data-model="1"]').click()
-  await expect(page.locator('.hud output')).toHaveText('Thorn')
-})
-
-test('3D works without a worker or WebGL', async ({page})=>{
-  await page.addInitScript(()=>{
-    window.Worker=undefined
-    const original=HTMLCanvasElement.prototype.getContext
-    HTMLCanvasElement.prototype.getContext=function(type,...args) {
-      return type==='webgl' ? null : original.call(this,type,...args)
-    }
-  })
+test('Showcase only changes projects on request',async({page})=>{
   await page.goto('/ru/')
-  const canvas=page.locator('#sculpture')
-  await expect(canvas).toHaveAttribute('data-renderer','software')
-  const before=await canvas.screenshot()
-  await canvas.press('ArrowDown')
-  expect((await canvas.screenshot()).equals(before)).toBe(false)
+  const title=page.locator('.scene:visible h2')
+  await page.mouse.move(930,320,{steps:10})
+  await expect(title).toHaveText('SOVA')
+  await page.keyboard.press('ArrowLeft')
+  await expect(title).toHaveText('Prism')
+  await page.keyboard.press('ArrowRight')
+  await expect(title).toHaveText('SOVA')
+  await page.locator('[data-step="1"]').click()
+  await expect(title).toHaveText('FORMA')
 })
 
 test('background film pauses out of view, respects reduced motion', async ({page})=>{
@@ -142,9 +101,5 @@ test('phone menu, locale and horizontal overflow', async ({page}) => {
     await page.locator('#nav a[href="#archive"]').click()
     await expect(page.locator('#nav')).toBeHidden()
     await expect(page.locator('#archive-title')).toBeInViewport()
-    await page.locator('[data-layout=list]').click()
-    for (const arrow of await page.locator('.launch-link svg').all()) {
-      await expect(arrow).toBeVisible()
-    }
   }
 })

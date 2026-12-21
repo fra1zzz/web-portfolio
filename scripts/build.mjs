@@ -68,16 +68,15 @@ for (const lang of ['en','ru']) {
   const source=(id)=>base+'work/'+id+'/'
   const demo=(id,file='')=>source(id)+file+(ru?'?lang=ru':'')
   const cover=(id)=>a+id+(ru?'-ru':'')
-  const red=`<svg class="burst" viewBox="0 0 100 100" aria-hidden="true">${Array.from({length:6},(_,i)=>`<path d="M50 0V100" transform="rotate(${i*30} 50 50)" stroke="currentColor" stroke-width="12"/>`).join('')}</svg>`
   const topics=[
     t('Brand website','Сайт бренда'),t('Online store','Интернет-магазин'),t('Web app','Веб-приложение'),t('Redesign','Редизайн')
   ]
-  const logo=`<a class="wordmark" aria-label="FRA1Z" href="./">fra1z${red}</a>`
+  const logo=`<a class="wordmark" href="./"><svg viewBox="0 0 57 36" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M7 1H22A17 17 0 0 1 22 35H0ZM14 9L10 27H21A9 9 0 0 0 21 9ZM38 1H40A17 17 0 0 1 40 35H34L36 27H40A9 9 0 0 0 40 9H43Z"/></svg><span>${name}<small>${t('Web design &amp; development','Веб-дизайн и разработка')}</small></span></a>`
   const telegram='https://t.me/fra1zsesign'
   const launch=t('Open demo','Открыть демо')
   const contact=t('Start a project','Обсудить проект')
   const workTitle=t('Selected work','Избранные работы')
-  const nav=[['work',t('Work','Работы')],['services',t('Services','Услуги')],['archive',t('Archive','Архив')]]
+  const nav=[['index',t('Work','Работы')],['services',t('Services','Услуги')],['archive',t('Archive','Архив')],['contact',t('Contact','Контакты')]]
   function page(file,label,content){
     const pageTitle=label?label+' — '+name+' | FRA1Z':title
     const example=examples.find(([key])=>file===key+'.html')
@@ -90,7 +89,7 @@ for (const lang of ['en','ru']) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${pageTitle.replaceAll('&','&amp;')}</title>
   <meta name="description" content="${summary}">
-  <meta name="theme-color" content="#f6f5f1">
+  <meta name="theme-color" content="#101613">
   <link rel="canonical" href="${home}${path}${file}">
   <link rel="alternate" hreflang="en" href="${home}${file}">
   <link rel="alternate" hreflang="ru" href="${home}ru/${file}">
@@ -114,17 +113,16 @@ for (const lang of ['en','ru']) {
   })}</script>
   <script type="module" src="${a}main.js"></script>
 
-  ${file?'':`<script type="module" src="${a}sculpture.js"></script>`}
 </head>
-<body id="top">
+<body id="top" class="${file?'inner':'home'}">
   <a class="skip" href="#content">${t('Skip to content','К содержанию')}</a>
   <header class="wrap topbar">
     ${logo}
     <nav id="nav" aria-label="${t('Main navigation','Разделы')}">
-      ${nav.map(([key,text])=>`<a href="${to}#${key}">${text}</a>`).join('')}
+      ${nav.map(([key,text])=>`<a href="${key==='contact'?'':to}#${key}">${text}</a>`).join('')}
     </nav>
     <div class="langs"><a lang="en" href="${base}${file}" ${ru?'':'aria-current="page"'}>EN</a><span>/</span><a lang="ru" href="${base}ru/${file}" ${ru?'aria-current="page"':''}>RU</a></div>
-    <a class="talk" href="#contact">${t('Get in touch','Связаться')} ${icon('arrow')}</a>
+    <a class="talk" href="${file==='brief.html'?'#contact':'brief.html'}">${contact} ${icon('arrow')}</a>
     <button class="menu" aria-label="${t('Menu','Меню')}" aria-controls="nav" aria-expanded="false">${icon('menu')}${icon('close')}</button>
   </header>
   <main id="content">${content}</main>
@@ -188,37 +186,25 @@ for (const lang of ['en','ru']) {
       </div>
     </section>
 `
-  const channels=examples.map(([key,title])=>`<a hidden class="broadcast" href="${demo(key)}" aria-label="${launch} · ${title}">
-    <img alt="" loading="lazy" src="${cover(key)}-720.webp">
-    <span>${title} ${icon('arrow')}</span></a>`).join('')
-  const hero=`<section class="wrap hero" aria-labelledby="name">
-    <div class="statement">
-      <div class="byline"><span>${name}</span><span class="available">${t('Available','Беру проекты')}</span></div>
-      <h1 id="name">${t('Design','Дизайн')}<br> ${t('&amp; code','и код')}<span>.</span></h1>
-      <p>${t('I build websites, online stores and web apps. One person from the first sketch to launch.','Создаю сайты, магазины и веб-приложения. Сам веду проект от первого эскиза до запуска.')}</p>
-      <div class="actions"><a href="brief.html" class="cta">${contact} ${icon('arrow')}</a><a href="#work" class="see-work">${t('View work','К работам')} ${icon('down')}</a></div>
+  const covers=[base+'work/sova/cabin.webp',base+'work/forma/silver.webp',a+'rings.svg',a+'silk.webp']
+  const types=[t('Lakeside retreat · Booking','Загородный отель · Бронирование'),t('Headphones · E-commerce','Наушники · Интернет-магазин'),t('Project management · Web app','Управление проектами · Веб-приложение'),t('Motion design · Creative tool','Моушн-дизайн · Редактор фонов')]
+  const hero=`<section class="cinema" id="work" aria-label="${workTitle}">
+    <h1 class="skip">${title.replaceAll('&','&amp;')}</h1>
+    <div class="slides" aria-live="polite">
+    ${examples.map(([key,label],i)=>`<article class="scene" ${i?'hidden':''}>
+      <img class="art" alt="" src="${covers[i]}" fetchpriority="${i?'low':'high'}">
+      <div class="credits">
+        <p>${types[i]}</p>
+        <h2><a href="${demo(key)}">${label}</a></h2>
+        <div class="choices"><a class="play" href="${demo(key)}">${launch} ${icon('arrow')}</a><a href="${key}.html">${t('Case study','О проекте')} ${icon('right')}</a></div>
+      </div>
+    </article>`).join('')}
     </div>
-    <div class="showpiece" data-finish="silver">
-      <div class="device">
-        <img class="shell" width="1254" height="1254" src="${a}monitor-1254.webp" srcset="${a}monitor-730.webp 730w, ${a}monitor-1254.webp 1254w" sizes="(max-width:760px) 90vw, 46vw" fetchpriority="high" alt="">
-        <div class="screen">
-          <div class="sculpt">
-            <canvas id="sculpture" tabindex="0" role="img" aria-label="${t('3D sculpture. Drag or use arrow keys to rotate. Home resets the view.','3D-скульптура. Вращайте перетаскиванием или стрелками. Home сбрасывает поворот.')}"></canvas>
-            <div class="hud"><span>FRA1Z</span><span>3D / <output>${t('Nova','Нова')}</output></span></div>
-            <button data-model="1" aria-label="${t('Change sculpture','Другая фигура')}">${icon('right')}</button>
-            <div class="tones" role="group" aria-label="${t('Material','Материал')}">
-              ${[['silver',t('Chrome','Хром')],['blue',t('Blue','Синий')],['rose',t('Copper','Медь')]].map(([key,title])=>`<button data-tone="${key}" aria-label="${title}" aria-pressed="${key==='silver'}"></button>`).join('')}
-            </div>
-          </div>
-          ${channels}
-        </div>
-        <button class="power" aria-label="${t('Monitor power','Питание монитора')}" title="${t('Monitor power','Питание монитора')}" aria-pressed="true"></button>
-      </div>
-      <div class="deck">
-        <button data-channel="-1" aria-label="${t('Previous channel','Предыдущий канал')}">${icon('right')}</button>
-        <span id="tuner" aria-live="polite" data-title="${t('Drag to rotate','Вращайте в 3D')}">${t('Drag to rotate','Вращайте в 3D')}</span>
-        <button data-channel="1" aria-label="${t('Next channel','Следующий канал')}">${icon('right')}</button>
-      </div>
+    <div class="reel wrap">
+      <div class="reel-top"><a href="#index">${workTitle} ${icon('down')}</a>
+      <div class="steps"><button data-step="-1" aria-label="${t('Previous project','Предыдущий проект')}">${icon('right')}</button>
+      <output>01 / 04</output><button data-step="1" aria-label="${t('Next project','Следующий проект')}">${icon('right')}</button></div></div>
+      <div class="strip">${examples.map(([key,label],i)=>`<button aria-pressed="${!i}" data-slide="${i}"><img src="${covers[i]}" alt="" fetchpriority="low"><span>${label}</span></button>`).join('')}</div>
     </div>
   </section>`
   const shot=key=>`<img src="${cover(key)}.webp" srcset="${cover(key)}-720.webp 720w, ${cover(key)}.webp 1440w" sizes="(max-width:760px) 90vw, 55vw" width="1440" height="900" loading="lazy" alt="">`
@@ -232,25 +218,17 @@ for (const lang of ['en','ru']) {
     [t('Motion you can use','Живой фон для сайта'),t('A designer can explore a different art direction without opening a 3D package. Start with a preset, change the palette and try a real headline.','Чтобы попробовать новое оформление сайта, не нужно открывать 3D-редактор. Выберите готовый фон, настройте палитру и примерьте свой заголовок.'),
       t('Export a 4K still or an offline HTML page. The artwork is generated locally.','Скачайте фон в 4K или сохраните страницу с анимацией. Всё собирается в браузере, HTML открывается без сети.')]
   ]
-  const work=`<section class="wrap section" id="work">
-    <div class="section-bar">
-      <h2>${workTitle}<sup>04</sup></h2>
-      <div class="switch" role="group" aria-label="${t('View','Вид')}">
-        <button data-layout="grid" aria-label="${t('Grid','Сетка')}" aria-pressed="true">${icon('grid')}</button>
-        <button data-layout="list" aria-label="${t('List','Список')}" aria-pressed="false">${icon('list')}</button>
-      </div>
-    </div>
-    <div class="projects">${examples.map(([key,label,en,rus],i)=>`
-      <article>
-        <a class="project" href="${demo(key)}">
-          <div class="caption"><span>0${i+1}</span><h3>${label}</h3><span class="launch-link">${launch} ${icon('arrow')}</span></div>
-          <div class="preview ${key}">${shot(key)}</div>
-        </a>
-        <div class="info"><span>${t(en,rus)}</span><a href="${key}.html">${t('Case study','О проекте')} ${icon('right')}</a></div>
-      </article>`).join('')}</div>
-    <p class="note">${t('Independent concepts. Demo orders and bookings only.','Все проекты — интерактивные концепты. Заказы и бронирования тестовые.')}</p>
-  </section>`
-  const offer=`<section class="wrap section services" id="services">
+  const work=`<section class="wrap index" id="index">
+    <div class="folio"><h2>${t('From concept to launch','От идеи до запуска')}</h2>
+    <p>${t('I’m Danila. I design and develop websites and web apps. Try booking a stay, building a headphone bundle or planning a studio week.','Я Данила. Проектирую и разрабатываю сайты и веб-приложения. В моих демо можно забронировать дом, собрать комплект наушников или распланировать неделю студии.')}</p></div>
+    ${examples.map(([key,label,en,rus,ctaEn,ctaRu],i)=>`<article class="entry">
+      <a class="project" href="${demo(key)}" aria-label="${launch} · ${label}">${shot(key)}</a>
+      <div><small>0${i+1} / ${t(en,rus)}</small><h3><a href="${demo(key)}">${label}</a></h3>
+      <p>${t(ctaEn,ctaRu)}</p>
+      <div class="choices"><a class="play" href="${demo(key)}">${launch} ${icon('arrow')}</a><a href="${key}.html">${t('Case study','О проекте')} ${icon('right')}</a></div></div>
+    </article>`).join('')}
+    <p class="note">${t('Independent concepts. Demo orders and bookings only.','Все проекты — интерактивные концепты. Заказы и бронирования тестовые.')}</p></section>`
+  const offer=`<section class="services" id="services">
     <div><h2>${t('Services','Услуги')}</h2>
     <p>${t('Projects from $400. Tell me what you need and I’ll estimate the cost and timeline.','Проекты от $400. Расскажите о задаче, и я оценю сроки и стоимость.')}</p>
     <a class="under" href="brief.html">${t('Tell me about your project','Рассказать о проекте')} ${icon('arrow')}</a></div>
@@ -268,7 +246,7 @@ for (const lang of ['en','ru']) {
     const [subtitle,problem,solution]=story[i]
     const [next,nextLabel]=examples[(i+1)%examples.length]
     page(key+'.html',label,`<div class="wrap case">
-      <a class="back" href="./#work">← ${workTitle}</a>
+      <a class="back" href="./#index">← ${workTitle}</a>
       <div class="case-head"><div><span class="micro">0${i+1} / ${t(en,rus)}</span><h1>${label}</h1></div>
         <div><p>${t(ctaEn,ctaRu)}</p><a class="cta" href="${demo(key)}">${launch} ${icon('arrow')}</a></div>
       </div>

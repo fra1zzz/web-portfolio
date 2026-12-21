@@ -25,22 +25,13 @@ document.addEventListener('keydown',event => {
   }
 })
 function setLanguageLinks() {
-  const anchors = ['#work','#archive','#techpacks','#services','#contact']
+  const anchors = ['#index','#work','#archive','#techpacks','#services','#contact']
   for (const link of document.querySelectorAll('.langs a')) {
     link.hash = anchors.includes(location.hash) ? location.hash : ''
   }
 }
 setLanguageLinks()
 window.addEventListener('hashchange',setLanguageLinks)
-
-function choose(selector,apply) {
-  const buttons = document.querySelectorAll(selector)
-  for (const button of buttons) button.addEventListener('click',() => {
-    for (const item of buttons) item.setAttribute('aria-pressed',String(item===button))
-    apply(button.dataset)
-  })
-}
-choose('[data-layout]',({layout}) => $('.projects').classList.toggle('list',layout==='list'))
 
 let feedbackTimer
 $('#copy').addEventListener('click',async () => {
@@ -149,34 +140,36 @@ if ('IntersectionObserver' in window) {
 }
 if($('#reader'))initArchive()
 
-function monitor(){
-  const device=$('.device')
-  const tuner=$('#tuner')
-  const power=$('.power')
-  const views=Array.from(device.querySelectorAll('.sculpt,.broadcast'))
-  let index=0
-  function select(step){
-    index=(index+step+views.length)%views.length
-    views.forEach((v,i)=>{v.hidden=i!==index;v.inert=i!==index})
-    tuner.textContent=index?String(index).padStart(2,'0')+' / '+views[index].querySelector('span').textContent.trim():tuner.dataset.title
-    device.classList.remove('off')
-    power.setAttribute('aria-pressed','true')
-    const screen=$('.screen')
-    screen.classList.remove('swap')
-    requestAnimationFrame(()=>requestAnimationFrame(()=>screen.classList.add('swap')))
+function cinema(){
+  const slides=[...document.querySelectorAll('.scene')]
+  const tabs=[...document.querySelectorAll('[data-slide]')]
+  let current=0
+  function select(index){
+    current=(index+slides.length)%slides.length
+    slides.forEach((s,i)=>{s.hidden=i!==current;tabs[i].setAttribute('aria-pressed',String(i===current))})
+    $('.steps output').textContent='0'+(current+1)+' / 04'
   }
-  for(const key of document.querySelectorAll('[data-channel]'))key.addEventListener('click',()=>select(Number(key.dataset.channel)))
-  power.addEventListener('click',()=>{
-    if(device.classList.contains('off')) select(0)
-    else{
-      device.classList.add('off')
-      views[index].inert=true
-      power.setAttribute('aria-pressed','false')
-      tuner.textContent=ru?'Экран выключен':'Screen off'
+  tabs.forEach((btn,i)=>btn.onclick=()=>select(i))
+  for(const btn of document.querySelectorAll('[data-step]'))btn.onclick=()=>select(current+Number(btn.dataset.step))
+  let touch
+  const stage=$('.cinema')
+  stage.addEventListener('touchstart',e=>{touch=e.touches[0]},{passive:true})
+  stage.addEventListener('touchend',e=>{
+    if(!touch)return
+    const end=e.changedTouches[0], dx=touch.clientX-end.clientX
+    if(Math.abs(dx)>55 && Math.abs(dx)>Math.abs(touch.clientY-end.clientY)*1.6)select(current+Math.sign(dx))
+    touch=null
+  },{passive:true})
+  document.addEventListener('keydown',e=>{
+    if(stage.getBoundingClientRect().bottom<innerHeight/2||e.altKey||e.ctrlKey||e.metaKey)return
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+      const focused=document.activeElement.closest('.scene')
+      select(current+(e.key==='ArrowRight'?1:-1))
+      if(focused)slides[current].querySelector('a').focus({preventScroll:true})
     }
   })
 }
-if($('.device'))monitor()
+if($('.cinema'))cinema()
 
 function brief(){
   const choices=[...document.querySelectorAll('[data-brief]')]

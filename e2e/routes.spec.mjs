@@ -1,25 +1,18 @@
 import {test, expect} from '@playwright/test'
 for(const root of ['/','/ru/']){
-  test(root+' monitor, case pages and contact draft',async({page})=>{
+  test(root+' project reel, case pages and contact draft',async({page})=>{
     const ru=root==='/ru/'
     await page.emulateMedia({reducedMotion:'reduce'})
     await page.setViewportSize({width:591,height:627})
     await page.goto(root)
-    const power=page.locator('.power')
-    await power.click()
-    await expect(power).toHaveAttribute('aria-pressed','false')
-    await power.click()
-    await expect(power).toHaveAttribute('aria-pressed','true')
     const keys=['sova','forma','tempo','prism']
-    for(const id of keys){
-      await page.locator('[data-channel="1"]').click()
-      const screen=page.locator('.broadcast:visible')
-      await expect(screen).toHaveAttribute('href',(ru?'../':'./')+'work/'+id+'/'+(ru?'?lang=ru':''))
-      await expect(page.locator('#tuner')).toContainText(id.toUpperCase(),{ignoreCase:true})
+    for(const [i,id] of keys.entries()){
+      await page.locator('[data-slide="'+i+'"]').click()
+      await expect(page.locator('.scene:visible .play')).toHaveAttribute('href',(ru?'../':'./')+'work/'+id+'/'+(ru?'?lang=ru':''))
+      await expect(page.locator('.scene:visible h2')).toHaveText(id,{ignoreCase:true})
     }
-    await page.locator('[data-channel="1"]').click()
-    await expect(page.locator('#sculpture')).toBeVisible()
-    await page.locator('.info a').first().click()
+    await page.locator('[data-step="1"]').click()
+    await page.locator('.scene:visible .choices a:last-child').click()
     for(const id of keys){
       expect(new URL(page.url()).pathname).toBe(root+id+'.html')
       await expect(page.locator('.case-head .cta')).toHaveAttribute('href',(ru?'../':'./')+'work/'+id+'/'+(ru?'?lang=ru':''))

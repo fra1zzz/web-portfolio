@@ -2,7 +2,7 @@
 
 [English](https://fra1zzz.github.io/web-portfolio/) · [Русский](https://fra1zzz.github.io/web-portfolio/ru/)
 
-Web design, development and selected fashion work. Drag the sculpture in the transparent monitor or rotate it with the arrow keys. The arrows below the monitor switch between four demos. Each project has a case study with desktop and mobile previews. The project brief prepares a Telegram or email draft locally. Press Home to reset the view. A muted film introduces the FRA1Z archive. The tech pack viewer supports swipe, arrow keys and zoom.
+Web design, development and selected fashion work. Choose a project from the full-screen showcase by thumbnail, arrow keys or swipe. Each project has a case study with desktop and mobile previews. The project brief prepares a Telegram or email draft locally. Press Home to reset the view. A muted film introduces the FRA1Z archive. The tech pack viewer supports swipe, arrow keys and zoom.
 
 ## Interactive projects
 
