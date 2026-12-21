@@ -73,16 +73,32 @@ test('3D mesh, drag rotation, materials, reset and shape selection', async ({pag
   await page.mouse.down()
   await page.mouse.move(b.x+b.width*.7,b.y+b.height*.3,{steps:5})
   await page.mouse.up()
-  expect(await canvas.screenshot()).not.toEqual(before)
+  await expect.poll(async()=> (await canvas.screenshot()).equals(before)).toBe(false)
   await page.locator('[data-reset]').click()
-  expect(await canvas.screenshot()).toEqual(before)
+  await expect.poll(async()=> (await canvas.screenshot()).equals(before)).toBe(true)
   await page.locator('[data-tone=rose]').click()
-  expect(await canvas.screenshot()).not.toEqual(before)
+  await expect.poll(async()=> (await canvas.screenshot()).equals(before)).toBe(false)
   await page.locator('[data-model="1"]').click()
   await expect(page.locator('.model-select output')).toHaveText('Orbit')
   await canvas.press('ArrowDown')
   await page.locator('[data-model="1"]').click()
   await expect(page.locator('.model-select output')).toHaveText('Wave')
+})
+
+test('3D works without a worker or WebGL', async ({page})=>{
+  await page.addInitScript(()=>{
+    window.Worker=undefined
+    const original=HTMLCanvasElement.prototype.getContext
+    HTMLCanvasElement.prototype.getContext=function(type,...args) {
+      return type==='webgl' ? null : original.call(this,type,...args)
+    }
+  })
+  await page.goto('/ru/')
+  const canvas=page.locator('#sculpture')
+  await expect(canvas).toHaveAttribute('data-renderer','software')
+  const before=await canvas.screenshot()
+  await canvas.press('ArrowDown')
+  expect((await canvas.screenshot()).equals(before)).toBe(false)
 })
 
 test('background film pauses out of view, respects manual pause', async ({page})=>{
