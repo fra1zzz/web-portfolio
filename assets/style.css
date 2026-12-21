@@ -346,6 +346,7 @@ footer p {max-width:57ch}
   .intro p {font-size:16px}
 }
 @media (max-width:910px){
+  .topbar {background:var(--night)}
   #nav {background:var(--night)}
   #nav a {border-color:#ffffff30}
 }
