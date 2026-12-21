@@ -192,7 +192,7 @@ for (const lang of ['en','ru']) {
     <h1 class="skip">${title.replaceAll('&','&amp;')}</h1>
     <div class="slides" aria-live="polite">
     ${examples.map(([key,label],i)=>`<article class="scene" ${i?'hidden':''}>
-      <img class="art" alt="" src="${covers[i]}" fetchpriority="${i?'low':'high'}">
+      <picture><source media="(max-width: 700px) and (orientation: portrait)" srcset="${a}${key}-700.webp"><img class="art" alt="" src="${covers[i]}" loading="${i?'lazy':'eager'}" fetchpriority="${i?'low':'high'}"></picture>
       <div class="credits">
         <p>${types[i]}</p>
         <h2><a href="${demo(key)}">${label}</a></h2>
@@ -204,7 +204,7 @@ for (const lang of ['en','ru']) {
       <div class="reel-top"><a href="#index">${workTitle} ${icon('down')}</a>
       <div class="steps"><button data-step="-1" aria-label="${t('Previous project','Предыдущий проект')}">${icon('right')}</button>
       <output>01 / 04</output><button data-step="1" aria-label="${t('Next project','Следующий проект')}">${icon('right')}</button></div></div>
-      <div class="strip">${examples.map(([key,label],i)=>`<button aria-pressed="${!i}" data-slide="${i}"><img src="${covers[i]}" alt="" fetchpriority="low"><span>${label}</span></button>`).join('')}</div>
+      <div class="strip">${examples.map(([key,label],i)=>`<button aria-pressed="${!i}" data-slide="${i}"><img src="${a}${key}-192.webp" alt="" fetchpriority="low"><span>${label}</span></button>`).join('')}</div>
     </div>
   </section>`
   const shot=key=>`<img src="${cover(key)}.webp" srcset="${cover(key)}-720.webp 720w, ${cover(key)}.webp 1440w" sizes="(max-width:760px) 90vw, 55vw" width="1440" height="900" loading="lazy" alt="">`

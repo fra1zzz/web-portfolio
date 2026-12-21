@@ -145,6 +145,7 @@ function cinema(){
   const tabs=[...document.querySelectorAll('[data-slide]')]
   let current=0
   function select(index){
+    $('.slides').classList.add('switched')
     current=(index+slides.length)%slides.length
     slides.forEach((s,i)=>{s.hidden=i!==current;tabs[i].setAttribute('aria-pressed',String(i===current))})
     $('.steps output').textContent='0'+(current+1)+' / 04'
