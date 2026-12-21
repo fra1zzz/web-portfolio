@@ -20,23 +20,29 @@ function center(t,kind) {
 }
 
 function mesh(kind,m,n) {
-  const pos = [], vertices = [], indices = []
+  // Interleave position and normal directly in the GPU buffer.
+  const vertices = new Float32Array(m*n*6)
+  const indices = new Uint16Array(m*n*6)
+  const angles = Array.from({length:n},(_,j)=>j/n*tau)
+  const cosine=angles.map(cos), sine=angles.map(sin), rimCos=angles.map(v=>cos(v+.45))
   for (let i=0;i<m;i++) {
     const t=i/m*tau
     const p=center(t,kind)
     const tangent=unit(sub(center(t+.001,kind),center(t-.001,kind)))
     const outward=unit(cross(tangent,[0,0,1]))
     const up=cross(outward,tangent)
+    const twist=.48*sin(5*t), base=.105+.024*sin(10*t)
+    const hornBase=2-cos(5*t), rimBase=2-cos(5*t-1.4)
     for (let j=0;j<n;j++) {
-      const v=j/n*tau
+      const v=angles[j]
       let x,y
       if (kind===0) {
-        const a=v+.48*sin(5*t)
-        const r=.105+.024*sin(10*t)+.02*cos(3*a+5*t)+.013*cos(2*a)
-        const horn=pow(max(0,1-Math.sqrt(2-cos(5*t)-cos(v))*1.3),3)
-        const rim=pow(max(0,1-Math.sqrt(2-cos(5*t-1.4)-cos(v+.45))*1.25),3)
-        x=r*cos(v)+.32*horn+.17*rim
-        y=r*sin(v)+.1*horn-.08*rim
+        const a=v+twist
+        const r=base+.02*cos(3*a+5*t)+.013*cos(2*a)
+        const horn=max(0,1-Math.sqrt(hornBase-cosine[j])*1.3)**3
+        const rim=max(0,1-Math.sqrt(rimBase-rimCos[j])*1.25)**3
+        x=r*cosine[j]+.32*horn+.17*rim
+        y=r*sine[j]+.1*horn-.08*rim
       } else if (kind===1) {
         const w=t*2
         const a=.27*cos(v), b=.088*sin(v)
@@ -47,17 +53,28 @@ function mesh(kind,m,n) {
         x=r*cos(v)
         y=r*sin(v)
       }
-      pos.push(p.map((q,k)=>q+x*outward[k]+y*up[k]))
+      const offset=(i*n+j)*6
+      for (let k=0;k<3;k++) vertices[offset+k]=p[k]+x*outward[k]+y*up[k]
     }
   }
   const at = (i,j) => (i+m)%m*n+(j+n)%n
   for(let i=0;i<m;i++) for(let j=0;j<n;j++){
     const a=at(i,j),b=at(i+1,j),c=at(i+1,j+1),d=at(i,j+1)
-    const normal=unit(cross(sub(pos[b],pos[at(i-1,j)]),sub(pos[d],pos[at(i,j-1)])))
-    vertices.push(...pos[a],...normal)
-    indices.push(a,b,c,c,d,a)
+    const left=at(i-1,j)*6, down=at(i,j-1)*6, right=b*6, up=d*6
+    const ux=vertices[right]-vertices[left], uy=vertices[right+1]-vertices[left+1], uz=vertices[right+2]-vertices[left+2]
+    const vx=vertices[up]-vertices[down], vy=vertices[up+1]-vertices[down+1], vz=vertices[up+2]-vertices[down+2]
+    const x=uy*vz-uz*vy, y=uz*vx-ux*vz, z=ux*vy-uy*vx
+    const len=Math.sqrt(x*x+y*y+z*z)||1
+    const offset=a*6
+    vertices[offset+3]=x/len
+    vertices[offset+4]=y/len
+    vertices[offset+5]=z/len
+    indices[offset]=indices[offset+5]=a
+    indices[offset+1]=b
+    indices[offset+2]=indices[offset+3]=c
+    indices[offset+4]=d
   }
-  return {vertices:new Float32Array(vertices),indices:new Uint16Array(indices)}
+  return {vertices,indices}
 }
 const vs = `
 attribute vec3 p;
@@ -130,7 +147,7 @@ function gpu(gl) {
   let previous,count
   return (kind,matrix,tone,scale)=>{
     if (kind!==previous) {
-      const {vertices,indices}=mesh(kind,440,64)
+      const {vertices,indices}=canvas.clientWidth<540?mesh(kind,320,48):mesh(kind,440,64)
       gl.bufferData(gl.ARRAY_BUFFER,vertices,gl.STATIC_DRAW)
       gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,indices,gl.STATIC_DRAW)
       count=indices.length
@@ -188,15 +205,17 @@ function draw() {
   paint(kind,[cy,sx*sy,-cx*sy, 0,cx,sx, sy,-sx*cy,cx*cy],
     finishes[holder.dataset.finish],[.84,.98,1.06][kind])
 }
-function size() {
+function size(force=false) {
   const dpr=min(window.devicePixelRatio||1,2,1220/max(1,canvas.clientWidth))
-  canvas.width=Math.round(canvas.clientWidth*dpr)
-  canvas.height=Math.round(canvas.clientHeight*dpr)
+  const width=Math.round(canvas.clientWidth*dpr), height=Math.round(canvas.clientHeight*dpr)
+  if (!force && canvas.width===width && canvas.height===height) return
+  canvas.width=width
+  canvas.height=height
   draw()
 }
-new ResizeObserver(size).observe(canvas)
+new ResizeObserver(()=>size()).observe(canvas)
 canvas.addEventListener('webglcontextlost',event=>event.preventDefault())
-canvas.addEventListener('webglcontextrestored',()=>{paint=gpu(gl);size()})
+canvas.addEventListener('webglcontextrestored',()=>{paint=gpu(gl);size(true)})
 function glide(time){
   const k=min(2,(time-prevTime)/16.67)
   prevTime=time
@@ -237,8 +256,8 @@ canvas.addEventListener('keydown',e=>{
   if(e.key==='Home') reset()
   if(!['ArrowRight','ArrowLeft','ArrowUp','ArrowDown'].includes(e.key)) return
   e.preventDefault();stop()
-  y+=e.key==='ArrowRight'?.24:e.key==='ArrowLeft'?-.24:0
-  x+=e.key==='ArrowDown'?.24:e.key==='ArrowUp'?-.24:0
+  y+=e.key==='ArrowRight' ? 0.24 : e.key==='ArrowLeft' ? -0.24 : 0
+  x+=e.key==='ArrowDown' ? 0.24 : e.key==='ArrowUp' ? -0.24 : 0
   draw()
 })
 for(const el of holder.querySelectorAll('[data-tone]')) {
@@ -254,4 +273,4 @@ for(const btn of holder.querySelectorAll('[data-model]')) btn.addEventListener('
   reset()
 })
 holder.querySelector('[data-reset]').addEventListener('click',reset)
-size()
+size(true)
