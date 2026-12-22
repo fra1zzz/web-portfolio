@@ -1,0 +1,31 @@
+import {test,expect} from '@playwright/test'
+for(const width of [320,591,1440]){
+ test('Vetta model, spec and permalink '+width,async({page})=>{
+  const errors=[]
+  page.on('pageerror',e=>errors.push(e.message))
+  await page.setViewportSize({width,height:810})
+  await page.goto('/work/vetta/?lang=ru')
+  await page.locator('#next').click()
+  await expect(page.locator('h1')).toHaveText('Corsa')
+  await page.locator('.cta').click()
+  await page.locator('.models button').first().click()
+  await page.locator('.cta').first().click()
+  await expect(page.locator('h1')).toHaveText('Strada')
+  await page.locator('[title=Bosco]').click()
+  await expect.poll(()=>page.locator('canvas').evaluate(el=>el.width)).toBeGreaterThan(500)
+  await page.locator('[data-group="1"][data-option="2"]').click()
+  await expect(page.locator('canvas')).toHaveAttribute('data-mode','inside')
+  await page.locator('[data-group="2"][data-option="1"]').click()
+  await page.locator('.cta').click()
+  await page.locator('#language').click()
+  await expect(page.locator('h2')).toHaveText('Build sheet')
+  await expect(page.locator('.total strong')).toHaveText('€266,100')
+  const url=page.url()
+  expect(url).toContain('spec.html?v=0221')
+  await page.evaluate(()=>localStorage.removeItem('vetta.build.v1'))
+  await page.goto(url)
+  await expect(page.locator('aside')).toContainText('Bosco')
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width)
+  expect(errors).toEqual([])
+ })
+}

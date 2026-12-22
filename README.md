@@ -2,16 +2,16 @@
 
 [English](https://fra1zzz.github.io/web-portfolio/) · [Русский](https://fra1zzz.github.io/web-portfolio/ru/)
 
-Web design, development and selected fashion work. Choose a project from the full-screen showcase by thumbnail, arrow keys or swipe. Each project has a case study with desktop and mobile previews. The project brief prepares a Telegram or email draft locally. Press Home to reset the view. A muted film introduces the FRA1Z archive. The tech pack viewer supports swipe, arrow keys and zoom.
+Web design, development and selected fashion work. Choose a project from the full-screen showcase by thumbnail, arrow keys or swipe. Each project has a case study with desktop and mobile previews. The project brief prepares a Telegram or email draft locally. A muted film introduces the FRA1Z archive. The tech pack viewer supports swipe, arrow keys and zoom.
 
 ## Interactive projects
 
-- [SOVA](work/sova/) — explore a cabin, plan a stay and manage a simulated reservation.
-- [FORMA](work/forma/) — configure headphones, test stereo sound and try checkout.
-- [Tempo](work/tempo/) — manage a local task board, project views, a calendar and team workloads.
-- [Prism](work/prism/) — choose from six presets in the gallery and design a live background with three effects. Save a 4K PNG or standalone HTML.
+- [VETTA](work/vetta/) — two coupe models, paint and trim configurator, printable build sheets with permalinks.
+- [FORNO](work/forno/) — pizzeria menu, recipe builder, pickup basket and simulated order tracking.
+- [ATLAS](work/atlas/) — illustrated solar system with eight procedurally rendered planets and a scale comparison.
+- [GLYPH](work/glyph/) — custom logo design, three print mockups, a local library and SVG or PNG export.
 
-These are independent portfolio concepts. They do not process real orders, bookings or payments. Prism renders backgrounds locally. Add `?lang=ru` to any project URL for Russian.
+These independent concepts run in the browser. No real orders or payments are processed. Add `?lang=ru` to any project URL for Russian.
 
 ## Development
 

@@ -3,18 +3,18 @@ import {writeFileSync} from 'node:fs'
 const home = 'https://fra1zzz.github.io/web-portfolio/'
 const email = 'iifraiziid@gmail.com'
 const examples = [
-  ['sova','SOVA','Lakeside retreat','Загородный отель',
-    'Pick dates and guests, add a sauna session and check the total before booking.',
-    'Выберите даты и число гостей, добавьте баню и посмотрите, как меняется стоимость поездки.'],
-  ['forma','FORMA','Audio store','Магазин наушников',
-    'Choose a finish, build a headphone bundle and try the full checkout flow.',
-    'Подберите цвет наушников и аксессуары, измените комплект в корзине и оформите пробный заказ.'],
-  ['tempo','Tempo','Project workspace','Управление проектами',
-    'Add a design task, assign a teammate and drag it across the board. The changes stay in your browser.',
-    'Создайте задачу, назначьте исполнителя и перенесите её в соседний столбец. Изменения сохранятся в браузере.'],
-  ['prism','Prism','Motion backgrounds','Живые фоны для сайтов',
-    'Mix colors and motion, try a headline over your background and save a PNG or an animated web page.',
-    'Настройте цвет и движение фона, примерьте свой заголовок и скачайте картинку или анимированную страницу.']
+  ['vetta','VETTA','Automotive atelier','Автомобильное ателье',
+    'Choose a coupe and specify its paint, trim and suspension. Save the finished build as a link or print it.',
+    'Выберите купе, подберите цвет кузова, отделку салона и подвеску. Готовую сборку можно распечатать или отправить по ссылке.'],
+  ['forno','FORNO','Pizzeria · Click and collect','Пиццерия с самовывозом',
+    'Pick a pizza, customise the toppings and follow your demo order from the oven to the counter.',
+    'Соберите пиццу, выберите добавки и проследите за пробным заказом от печи до выдачи.'],
+  ['atlas','ATLAS','Interactive planetarium','Интерактивный планетарий',
+    'Explore eight planets. Pick a pair to compare their diameters in the same scale.',
+    'Исследуйте восемь планет. Выберите любую пару, чтобы увидеть разницу в диаметрах в одном масштабе.'],
+  ['glyph','GLYPH','Visual identity studio','Студия айдентики',
+    'Design a mark, see it on packaging and export it as a vector or transparent image.',
+    'Создайте знак, примерьте его на упаковку и скачайте в векторе или на прозрачном фоне.']
 ]
 
 const packs = [
@@ -62,8 +62,8 @@ for (const lang of ['en','ru']) {
   const a = base + 'assets/'
   const title = t('Danila Dometov — Web Designer & Developer | FRA1Z', 'Данила Дометов — дизайн и разработка сайтов | FRA1Z')
   const description = t(
-    'I design and build websites, online stores and web apps. Try a booking site, an audio store, a project board and a motion background editor.',
-    'Данила Дометов, веб-дизайнер и разработчик. Делаю сайты, интернет-магазины и веб-приложения. Четыре интерактивных примера, редактор анимированных фонов и техпаки FRA1Z.')
+    'I design and build websites, online stores and web apps. Explore a car configurator, a pizzeria, a planetarium and a logo studio.',
+    'Данила Дометов, веб-дизайнер и разработчик. Делаю сайты, интернет-магазины и веб-приложения. Автоателье, пиццерия, планетарий, студия айдентики и техпаки FRA1Z.')
   const name = t('Danila Dometov', 'Данила Дометов')
   const source=(id)=>base+'work/'+id+'/'
   const demo=(id,file='')=>source(id)+file+(ru?'?lang=ru':'')
@@ -186,8 +186,8 @@ for (const lang of ['en','ru']) {
       </div>
     </section>
 `
-  const covers=[base+'work/sova/cabin.webp',base+'work/forma/silver.webp',a+'rings.svg',a+'silk.webp']
-  const types=[t('Lakeside retreat · Booking','Загородный отель · Бронирование'),t('Headphones · E-commerce','Наушники · Интернет-магазин'),t('Project management · Web app','Управление проектами · Веб-приложение'),t('Motion design · Creative tool','Моушн-дизайн · Редактор фонов')]
+  const covers=examples.map(([key])=>a+key+'-1680.webp')
+  const types=[t('Automotive · Configurator','Автоателье · Конфигуратор'),t('Pizzeria · Online ordering','Пиццерия · Онлайн-заказ'),t('Science · Planetarium','Космос · Планетарий'),t('Creative tool · Brand identity','Инструмент дизайнера · Айдентика')]
   const hero=`<section class="cinema" id="work" aria-label="${workTitle}">
     <h1 class="skip">${title.replaceAll('&','&amp;')}</h1>
     <div class="slides" aria-live="polite">
@@ -209,25 +209,25 @@ for (const lang of ['en','ru']) {
   </section>`
   const shot=key=>`<img src="${cover(key)}.webp" srcset="${cover(key)}-720.webp 720w, ${cover(key)}.webp 1440w" sizes="(max-width:760px) 90vw, 55vw" width="1440" height="900" loading="lazy" alt="">`
   const story=[
-    [t('Cabin by the lake','Дом у озера'),t('Guests want to see where they’ll wake up, who fits and what the trip will cost. The house, the extras and the calendar each have their own page.','До бронирования важно понять, где проснёшься, кто поместится и во сколько обойдётся поездка. Для дома, отдыха и календаря я сделал отдельные страницы.'),
-      t('The stay total follows your dates and extras. You can reopen a trip, change the plan or cancel.','Календарь учитывает даты и дополнительные услуги. К поездке можно вернуться, изменить планы или отменить бронь.')],
-    [t('Listen before checkout','Сначала послушать'),t('An online audio shop has to convey more than a specification sheet. I put materials, close-ups and a stereo test alongside the product.','Наушники сложно выбирать по одной таблице характеристик. На странице товара можно рассмотреть детали вблизи, сравнить отделку и проверить стереозвук.'),
-      t('Each configuration stays together in the bag, so different finishes and accessories never get mixed up.','В корзине наушники и аксессуары остаются единым комплектом. Можно сравнить два варианта и убрать лишний перед оформлением.')],
-    [t('A studio in sync','Будни дизайн-студии'),t('The team needs to see both the whole week and one person’s tasks. A shared set of cards feeds the board, project views and deadlines.','Команде важно видеть и всю неделю, и задачи отдельного дизайнера. Одни и те же карточки используются на доске, в обзоре проектов и в календаре.'),
-      t('Move a card and filter by project or owner. Your edits stay in this browser, even after reloading.','Перетащите карточку в другой столбец или выберите исполнителя. После перезагрузки изменения останутся в этом браузере.')],
-    [t('Motion you can use','Живой фон для сайта'),t('A designer can explore a different art direction without opening a 3D package. Start with a preset, change the palette and try a real headline.','Чтобы попробовать новое оформление сайта, не нужно открывать 3D-редактор. Выберите готовый фон, настройте палитру и примерьте свой заголовок.'),
-      t('Export a 4K still or an offline HTML page. The artwork is generated locally.','Скачайте фон в 4K или сохраните страницу с анимацией. Всё собирается в браузере, HTML открывается без сети.')]
+    [t('Two coupes, one build sheet','От модели к спецификации'),t('For a bespoke car the first question is how it will look. Switching between Strada and Corsa updates the photography, performance figures and base price.','Клиенту ателье важно представить свою машину до встречи с мастером. У каждой модели свои фотографии, характеристики и базовая стоимость.'),
+    t('Paint changes appear directly on the bodywork. The link encodes every choice so a second person can open the same spec on another screen.','Конфигуратор меняет окраску кузова, сохраняя свет и отражения на металле. Параметры записываются в ссылку, поэтому на другом устройстве откроется та же комплектация.')],
+    [t('The pickup counter','На кухне FORNO'),t('Four recipes anchor a menu that can be personalised. Choose a size and add toppings without losing sight of the price.','В основе меню четыре рецепта. Посетитель меняет размер, выбирает добавки и сразу видит, во сколько обойдётся пицца.'),
+    t('The basket remembers each recipe. A separate tracking page shows the demo order moving through the kitchen.','Корзина запоминает состав каждой пиццы. После оформления открывается страница со статусом пробного заказа.')],
+    [t('A sense of scale','Почувствовать масштаб'),t('A diameter in kilometres is hard to picture. Two planets side by side make the difference visible at a glance.','Диаметр планеты в километрах трудно представить. В планетарии можно поставить рядом Землю и Юпитер и увидеть разницу в масштабе.'),
+    t('The browser renders the planets and their rings. Their textures are illustrations, while the comparison uses rounded mean diameters.','Браузер рисует планеты и кольца. Текстуры художественные, а для сравнения используются округлённые средние диаметры.')],
+    [t('From symbol to print','От знака к упаковке'),t('Start with a name, then shape a mark by adjusting the number and angle of its parts. Colour and typography stay in sync across mockups.','Введите имя бренда и настройте геометрию знака. Палитра и шрифт сразу меняются на визитках, упаковке и плакатах.'),
+    t('Keep iterations in a personal library on this device. Download your favourite in SVG for print or PNG for the web.','Варианты сохраняются в библиотеке на этом устройстве. Готовый знак можно скачать в SVG для печати или в PNG для сайта.')]
   ]
   const work=`<section class="wrap index" id="index">
     <div class="folio"><h2>${t('From concept to launch','От идеи до запуска')}</h2>
-    <p>${t('I’m Danila. I design and develop websites and web apps. Try booking a stay, building a headphone bundle or planning a studio week.','Я Данила. Проектирую и разрабатываю сайты и веб-приложения. В моих демо можно забронировать дом, собрать комплект наушников или распланировать неделю студии.')}</p></div>
+    <p>${t('I’m Danila. I design and develop websites and web apps. Start with a live demo or see how each project works.','Я Данила. Проектирую сайты и веб-приложения и сам пишу код. В каждом проекте можно попробовать сервис в действии или посмотреть, как он устроен.')}</p></div>
     ${examples.map(([key,label,en,rus,ctaEn,ctaRu],i)=>`<article class="entry">
       <a class="project" href="${demo(key)}" aria-label="${launch} · ${label}">${shot(key)}</a>
       <div><small>0${i+1} / ${t(en,rus)}</small><h3><a href="${demo(key)}">${label}</a></h3>
       <p>${t(ctaEn,ctaRu)}</p>
       <div class="choices"><a class="play" href="${demo(key)}">${launch} ${icon('arrow')}</a><a href="${key}.html">${t('Case study','О проекте')} ${icon('right')}</a></div></div>
     </article>`).join('')}
-    <p class="note">${t('Independent concepts. Demo orders and bookings only.','Все проекты — интерактивные концепты. Заказы и бронирования тестовые.')}</p></section>`
+    <p class="note">${t('Independent concepts. Demo orders only.','Все проекты — интерактивные концепты. Заказы тестовые.')}</p></section>`
   const offer=`<section class="services" id="services">
     <div><h2>${t('Services','Услуги')}</h2>
     <p>${t('Projects from $400. Tell me what you need and I’ll estimate the cost and timeline.','Проекты от $400. Расскажите о задаче, и я оценю сроки и стоимость.')}</p>
@@ -236,10 +236,16 @@ for (const lang of ['en','ru']) {
   </section>`
   page('','',hero+work+offer+archive)
   const features=[
-    ['cabin',t('Explore the cabin','Осмотреть дом')],
-    ['product',t('Build a bundle','Собрать комплект')],
-    ['calendar',t('Try the calendar','Открыть календарь')],
-    ['gallery',t('Pick a preset','Выбрать фон')]
+    ['configure',t('Configure a car','Собрать купе')],
+    ['menu',t('Browse the menu','Открыть меню')],
+    ['explore',t('Explore planets','К планетам')],
+    ['mockups',t('View mockups','Смотреть мокапы')]
+  ]
+  const routes=[
+    [['series','Models','Модели'],['configure','Configure','Конфигуратор'],['spec','Build sheet','Спецификация']],
+    [['menu','Menu','Меню'],['build','Build a pizza','Своя пицца'],['cart','Basket','Корзина'],['status','Order status','Статус заказа']],
+    [['explore','Catalogue','Каталог'],['compare','Compare planets','Сравнение']],
+    [['mockups','Mockups','Мокапы'],['library','Library','Библиотека']]
   ]
   examples.forEach(([key,label,en,rus,ctaEn,ctaRu],i)=>{
     const [feature,action]=features[i]
@@ -251,6 +257,9 @@ for (const lang of ['en','ru']) {
         <div><p>${t(ctaEn,ctaRu)}</p><a class="cta" href="${demo(key)}">${launch} ${icon('arrow')}</a></div>
       </div>
       <a href="${demo(key)}" class="preview ${key}" aria-label="${launch}">${shot(key)}</a>
+      <nav class="route-links" aria-label="${t('Demo pages','Страницы демо')}">
+        ${[['',t('Home','Главная')],...routes[i].map(([slug,en,rus])=>[slug+'.html',t(en,rus)])].map(([slug,title],n)=>`<a href="${demo(key,slug)}"><small>0${n+1}</small> ${title} ${icon('arrow')}</a>`).join('')}
+      </nav>
       <div class="story">
         <a class="phone ${key}" href="${demo(key,feature+'.html')}">
           <img alt="" src="${cover(key)}-mobile.webp" loading="lazy" width="720" height="1440">

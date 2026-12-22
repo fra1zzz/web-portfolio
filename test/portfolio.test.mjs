@@ -21,7 +21,7 @@ for (const [lang, file] of [['en','index.html'],['ru','ru/index.html']]) {
     assert.doesNotMatch(html, /fra1zzz\.github\.io\/work\/|poster.lab|site.studio|film-toggle|data-reset|<video[^>]*\bcontrols\b/i)
     assert.doesNotMatch(html,/sculpture|monitor-|data-model/)
     assert.equal(html.match(/data-slide=/g)?.length,4)
-    for (const demo of ['sova','forma','tempo','prism']) {
+    for (const demo of ['vetta','forno','atlas','glyph']) {
       assert.ok(html.includes('href="'+(lang==='ru'?'../':'./')+'work/'+demo+'/'+(lang==='ru'?'?lang=ru':'')+'"'))
       assert.ok(existsSync('work/'+demo+'/index.html'))
     }
@@ -50,7 +50,7 @@ test('original Fashion is art video', () => {
 test('sitemap lists both locales for each case and brief with valid local assets',()=>{
   const domain='https://fra1zzz.github.io/web-portfolio/'
   const sitemap=readFileSync('sitemap.xml','utf8')
-  for(const path of ['','ru/'])for(const id of ['sova','forma','tempo','prism','brief']){
+  for(const path of ['','ru/'])for(const id of ['vetta','forno','atlas','glyph','brief']){
     const file=path+id+'.html'
     const html=readFileSync(file,'utf8')
     assert.ok(sitemap.includes('<loc>'+domain+file+'</loc>'))

@@ -10,7 +10,7 @@ for (const path of ['/', '/ru/']) {
     await page.goto(path)
     await page.locator('.reel-top a').click()
     await expect(page).toHaveURL(/#index$/)
-    for (const [i, id] of ['sova','forma','tempo','prism'].entries()) {
+    for (const [i, id] of ['vetta','forno','atlas','glyph'].entries()) {
       await expect(page.locator('.project').nth(i)).toHaveAttribute('href',(path==='/'?'./':'../')+'work/'+id+'/'+(path==='/'?'':'?lang=ru'))
     }
     await expect(page.locator('.offers p')).toHaveCount(3)
@@ -59,13 +59,13 @@ test('Showcase only changes projects on request',async({page})=>{
   await page.goto('/ru/')
   const title=page.locator('.scene:visible h2')
   await page.mouse.move(930,320,{steps:10})
-  await expect(title).toHaveText('SOVA')
+  await expect(title).toHaveText('VETTA')
   await page.keyboard.press('ArrowLeft')
-  await expect(title).toHaveText('Prism')
+  await expect(title).toHaveText('GLYPH')
   await page.keyboard.press('ArrowRight')
-  await expect(title).toHaveText('SOVA')
+  await expect(title).toHaveText('VETTA')
   await page.locator('[data-step="1"]').click()
-  await expect(title).toHaveText('FORMA')
+  await expect(title).toHaveText('FORNO')
 })
 
 test('background film pauses out of view, respects reduced motion', async ({page})=>{

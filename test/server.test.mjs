@@ -16,8 +16,8 @@ before(async () => {
   const files = {
     'index.html': 'English',
     'ru/index.html': 'Русский',
-    'work/forma/index.html': 'Shop',
-    'work/forma/style.css': 'demo styles',
+    'work/forno/index.html': 'Shop',
+    'work/forno/style.css': 'demo styles',
     '404.html': 'Page missing',
     'robots.txt': 'User-agent: *',
     'sitemap.xml': '<urlset/>',
@@ -69,7 +69,7 @@ test('serves both languages, static pages and public metadata', async () => {
   for (const [path, content] of [
     ['/', 'English'], ['/index.html?x=1', 'English'],
     ['/ru/', 'Русский'], ['/ru/index.html', 'Русский'],
-    ['/work/forma/?lang=ru', 'Shop'], ['/work/forma/style.css', 'demo styles'],
+    ['/work/forno/?lang=ru', 'Shop'], ['/work/forno/style.css', 'demo styles'],
     ['/404.html', 'Page missing'], ['/robots.txt', 'User-agent: *'],
     ['/sitemap.xml', '<urlset/>'], ['/assets/fonts/OFL.txt', 'license'],
   ]) {
